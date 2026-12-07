@@ -2,3 +2,9 @@
 .DS_Store
 backend/node_modules
 .local/mysql/
+.env
+.env.*
+!.env.example
+node_modules/
+services/**/node_modules/
+.local/

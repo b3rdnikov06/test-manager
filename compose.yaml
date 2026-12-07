@@ -1,0 +1,238 @@
+name: test-manager
+
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+    ports:
+      - "${MYSQL_PORT:-3308}:3306"
+    volumes:
+      - ./.local/mysql-microservices:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$${MYSQL_ROOT_PASSWORD}\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  mysql-init:
+    image: mysql:8.4
+    entrypoint: ["/bin/bash", "/scripts/00-users.sh"]
+    restart: "no"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+      IDENTITY_DB_USER: ${IDENTITY_DB_USER:?Set IDENTITY_DB_USER in .env}
+      IDENTITY_DB_PASSWORD: ${IDENTITY_DB_PASSWORD:?Set IDENTITY_DB_PASSWORD in .env}
+      CATALOG_DB_USER: ${CATALOG_DB_USER:?Set CATALOG_DB_USER in .env}
+      CATALOG_DB_PASSWORD: ${CATALOG_DB_PASSWORD:?Set CATALOG_DB_PASSWORD in .env}
+      ASSESSMENT_DB_USER: ${ASSESSMENT_DB_USER:?Set ASSESSMENT_DB_USER in .env}
+      ASSESSMENT_DB_PASSWORD: ${ASSESSMENT_DB_PASSWORD:?Set ASSESSMENT_DB_PASSWORD in .env}
+      ANALYTICS_DB_USER: ${ANALYTICS_DB_USER:?Set ANALYTICS_DB_USER in .env}
+      ANALYTICS_DB_PASSWORD: ${ANALYTICS_DB_PASSWORD:?Set ANALYTICS_DB_PASSWORD in .env}
+    volumes:
+      - ./database/microservices/init:/scripts:ro
+    depends_on:
+      mysql: { condition: service_healthy }
+
+  redis:
+    image: redis:7.4-alpine
+    restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env}
+    command: ["sh", "-c", "exec redis-server --appendonly yes --requirepass \"$$REDIS_PASSWORD\""]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - ./.local/redis:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" ping | grep -q PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  kafka:
+    image: apache/kafka:3.9.1
+    restart: unless-stopped
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,HOST://:29092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,HOST://localhost:${KAFKA_PORT:-29092}
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,HOST:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_NUM_PARTITIONS: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+    ports:
+      - "127.0.0.1:${KAFKA_PORT:-29092}:29092"
+    volumes:
+      - ./.local/kafka:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 20
+      start_period: 25s
+
+  identity-service:
+    build:
+      context: ./backend/microservices
+      dockerfile: Dockerfile.services
+      args:
+        APP_WORKSPACE: "@test-manager/identity"
+    restart: unless-stopped
+    environment: &service-common
+      SERVICE_NAME: identity-service
+      PORT: 3001
+      MYSQL_HOST: mysql
+      MYSQL_PORT: 3306
+      MYSQL_DATABASE: identity_db
+      MYSQL_USER: ${IDENTITY_DB_USER:?Set IDENTITY_DB_USER in .env}
+      MYSQL_PASSWORD: ${IDENTITY_DB_PASSWORD:?Set IDENTITY_DB_PASSWORD in .env}
+      MYSQL_SSL: "true"
+      MYSQL_SSL_VERIFY: "false"
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+      CORS_ORIGIN: http://localhost:5173
+    ports: ["127.0.0.1:3001:3001"]
+    depends_on:
+      mysql: { condition: service_healthy }
+      mysql-init: { condition: service_completed_successfully }
+      otel-collector: { condition: service_started }
+    healthcheck: &app-health
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:'+process.env.PORT+'/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 25s
+
+  test-catalog-service:
+    build:
+      context: ./backend/microservices
+      dockerfile: Dockerfile.services
+      args:
+        APP_WORKSPACE: "@test-manager/test-catalog"
+    restart: unless-stopped
+    environment:
+      <<: *service-common
+      SERVICE_NAME: test-catalog-service
+      PORT: 3002
+      MYSQL_DATABASE: catalog_db
+      MYSQL_USER: ${CATALOG_DB_USER:?Set CATALOG_DB_USER in .env}
+      MYSQL_PASSWORD: ${CATALOG_DB_PASSWORD:?Set CATALOG_DB_PASSWORD in .env}
+      REDIS_ENABLED: "true"
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env}
+    ports: ["127.0.0.1:3002:3002"]
+    depends_on:
+      mysql: { condition: service_healthy }
+      mysql-init: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+      otel-collector: { condition: service_started }
+    healthcheck: *app-health
+
+  assessment-service:
+    build:
+      context: ./backend/microservices
+      dockerfile: Dockerfile.services
+      args:
+        APP_WORKSPACE: "@test-manager/assessment"
+    restart: unless-stopped
+    environment:
+      <<: *service-common
+      SERVICE_NAME: assessment-service
+      PORT: 3003
+      MYSQL_DATABASE: assessment_db
+      MYSQL_USER: ${ASSESSMENT_DB_USER:?Set ASSESSMENT_DB_USER in .env}
+      MYSQL_PASSWORD: ${ASSESSMENT_DB_PASSWORD:?Set ASSESSMENT_DB_PASSWORD in .env}
+      KAFKA_ENABLED: "true"
+      KAFKA_BROKERS: kafka:9092
+    ports: ["127.0.0.1:3003:3003"]
+    depends_on:
+      mysql: { condition: service_healthy }
+      mysql-init: { condition: service_completed_successfully }
+      kafka: { condition: service_healthy }
+      otel-collector: { condition: service_started }
+    healthcheck: *app-health
+
+  results-service:
+    build:
+      context: ./backend/microservices
+      dockerfile: Dockerfile.services
+      args:
+        APP_WORKSPACE: "@test-manager/results"
+    restart: unless-stopped
+    environment:
+      <<: *service-common
+      SERVICE_NAME: results-service
+      PORT: 3004
+      MYSQL_DATABASE: analytics_db
+      MYSQL_USER: ${ANALYTICS_DB_USER:?Set ANALYTICS_DB_USER in .env}
+      MYSQL_PASSWORD: ${ANALYTICS_DB_PASSWORD:?Set ANALYTICS_DB_PASSWORD in .env}
+      KAFKA_ENABLED: "true"
+      KAFKA_BROKERS: kafka:9092
+    ports: ["127.0.0.1:3004:3004"]
+    depends_on:
+      mysql: { condition: service_healthy }
+      mysql-init: { condition: service_completed_successfully }
+      kafka: { condition: service_healthy }
+      otel-collector: { condition: service_started }
+    healthcheck: *app-health
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.120.0
+    restart: unless-stopped
+    command: ["--config=/etc/otelcol-contrib/config.yaml"]
+    volumes:
+      - ./infra/otel/collector.yaml:/etc/otelcol-contrib/config.yaml:ro
+    ports:
+      - "127.0.0.1:4317:4317"
+    depends_on:
+      tempo: { condition: service_started }
+      loki: { condition: service_started }
+
+  prometheus:
+    image: prom/prometheus:v3.1.0
+    restart: unless-stopped
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.path=/prometheus"]
+    volumes:
+      - ./infra/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./.local/prometheus:/prometheus
+    ports: ["127.0.0.1:9090:9090"]
+    depends_on: [otel-collector]
+
+  tempo:
+    image: grafana/tempo:2.7.1
+    restart: unless-stopped
+    command: ["-config.file=/etc/tempo.yaml"]
+    volumes:
+      - ./infra/tempo/tempo.yaml:/etc/tempo.yaml:ro
+      - ./.local/tempo:/tmp/tempo
+
+  loki:
+    image: grafana/loki:3.3.2
+    restart: unless-stopped
+    command: ["-config.file=/etc/loki/local-config.yaml"]
+    volumes:
+      - ./infra/loki/loki.yaml:/etc/loki/local-config.yaml:ro
+      - ./.local/loki:/loki
+
+  grafana:
+    image: grafana/grafana:11.5.0
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:?Set GRAFANA_ADMIN_USER in .env}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Set GRAFANA_ADMIN_PASSWORD in .env}
+    volumes:
+      - ./.local/grafana:/var/lib/grafana
+      - ./infra/grafana/provisioning:/etc/grafana/provisioning:ro
+    ports: ["127.0.0.1:3005:3000"]
+    depends_on: [prometheus, tempo, loki]

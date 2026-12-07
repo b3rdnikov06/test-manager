@@ -1,0 +1,14 @@
+{
+  "name": "@test-manager/service-core",
+  "version": "1.0.0",
+  "private": true,
+  "main": "src/index.js",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.2.1",
+    "cors": "^2.8.6",
+    "mysql2": "^3.22.0",
+    "ioredis": "^5.6.1",
+    "kafkajs": "^2.2.4"
+  }
+}

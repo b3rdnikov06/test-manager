@@ -1,0 +1,11 @@
+{
+  "name": "test-manager-microservices",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev:up": "sh scripts/dev-up.sh",
+    "dev:down": "docker compose down",
+    "dev:logs": "docker compose logs -f",
+    "dev:ps": "docker compose ps"
+  }
+}

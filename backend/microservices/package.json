@@ -1,0 +1,22 @@
+{
+  "name": "test-manager-backend-services",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": ["packages/*", "services/*"],
+  "scripts": {
+    "start:identity": "npm run start --workspace=@test-manager/identity",
+    "start:catalog": "npm run start --workspace=@test-manager/test-catalog",
+    "start:assessment": "npm run start --workspace=@test-manager/assessment",
+    "start:results": "npm run start --workspace=@test-manager/results"
+  },
+  "dependencies": {
+    "@opentelemetry/api": "1.10.0",
+    "@opentelemetry/auto-instrumentations-node": "0.84.1",
+    "@opentelemetry/exporter-logs-otlp-grpc": "0.302.0",
+    "@opentelemetry/exporter-metrics-otlp-grpc": "0.302.0",
+    "@opentelemetry/exporter-trace-otlp-grpc": "0.302.0",
+    "@opentelemetry/sdk-logs": "3.1.2",
+    "@opentelemetry/sdk-metrics": "3.1.2",
+    "@opentelemetry/sdk-node": "0.302.0"
+  }
+}
