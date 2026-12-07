@@ -1,3 +1,4 @@
+import { getErrorText } from '../utils/uiText';
 import {
     useEffect,
     useState
@@ -13,6 +14,7 @@ import {
 
 import ErrorToast
     from '../components/ErrorToast';
+import { getQuestionTypeLabel } from '../utils/uiText';
 
 function ViewTestPage() {
 
@@ -53,8 +55,7 @@ function ViewTestPage() {
             } catch (err) {
 
                 showError(
-                    err.response?.data?.error ||
-                    'Failed to load test'
+                    getErrorText(err.response?.data?.error, 'Не удалось загрузить тест. Попробуйте ещё раз.')
                 );
 
             } finally {
@@ -71,7 +72,7 @@ function ViewTestPage() {
 
         return (
             <p>
-                Loading...
+                Загрузка…
             </p>
         );
     }
@@ -108,7 +109,7 @@ function ViewTestPage() {
                 <div className="stat-card">
 
                     <span className="stat-label">
-                        Questions
+                        Вопросы
                     </span>
 
                     <span className="stat-value">
@@ -120,11 +121,11 @@ function ViewTestPage() {
                 <div className="stat-card">
 
                     <span className="stat-label">
-                        Time Limit
+                        Ограничение по времени
                     </span>
 
                     <span className="stat-value">
-                        {test.time_limit} min
+                        {test.time_limit} мин.
                     </span>
 
                 </div>
@@ -151,7 +152,7 @@ function ViewTestPage() {
 
                             <div className="question-type">
 
-                                {question.type}
+                                {getQuestionTypeLabel(question.type)}
 
                             </div>
 
@@ -193,7 +194,7 @@ function ViewTestPage() {
                                                                 correct-tag
                                                             "
                                                         >
-                                                            Correct
+                                                            Правильный ответ
                                                         </span>
 
                                                     </div>

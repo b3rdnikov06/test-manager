@@ -1,3 +1,4 @@
+import { getErrorText } from '../utils/uiText';
 import {
     useEffect,
     useState
@@ -44,8 +45,7 @@ function StudentResultsPage() {
             } catch (err) {
 
                 setError(
-                    err.response?.data?.error ||
-                    'Failed to load results'
+                    getErrorText(err.response?.data?.error, 'Не удалось загрузить результаты. Попробуйте ещё раз.')
                 );
 
             } finally {
@@ -59,7 +59,7 @@ function StudentResultsPage() {
     }, [id]);
 
     if (loading) {
-        return <p>Loading...</p>;
+        return <p>Загрузка…</p>;
     }
 
     if (error) {
@@ -71,7 +71,7 @@ function StudentResultsPage() {
         <div className="results-page">
 
             <h1 className="page-title">
-                Student Results
+                Результаты студента
             </h1>
 
             <div className="student-profile-card">
@@ -84,7 +84,7 @@ function StudentResultsPage() {
 
                             <img
                                 src={results.avatar}
-                                alt="Avatar"
+                                alt="Аватар"
                             />
 
                         ) : (
@@ -116,7 +116,7 @@ function StudentResultsPage() {
             </div>
 
             <h2 className="section-title">
-                Statistics
+                Статистика
             </h2>
 
             <div className="stats-grid">
@@ -124,7 +124,7 @@ function StudentResultsPage() {
             <div className="stat-card">
 
                 <span className="stat-label">
-                    Completed Tests
+                    Завершённые тесты
                 </span>
 
                 <span className="stat-value">
@@ -136,7 +136,7 @@ function StudentResultsPage() {
             <div className="stat-card">
 
                 <span className="stat-label">
-                    Average Score
+                    Средний результат
                 </span>
 
                 <span className="stat-value">
@@ -148,7 +148,7 @@ function StudentResultsPage() {
             <div className="stat-card">
 
                 <span className="stat-label">
-                    Best Score
+                    Лучший результат
                 </span>
 
                 <span className="stat-value">
@@ -160,7 +160,7 @@ function StudentResultsPage() {
             <div className="stat-card">
 
                 <span className="stat-label">
-                    Worst Score
+                    Самый низкий результат
                 </span>
 
                 <span className="stat-value">
@@ -177,7 +177,7 @@ function StudentResultsPage() {
                 ? (
 
                     <p>
-                        No completed tests
+                        Нет завершённых тестов.
                     </p>
 
                 ) : (
@@ -198,7 +198,7 @@ function StudentResultsPage() {
                             <div className="attempt-stat">
 
                                 <span className="attempt-stat-label">
-                                    Score
+                                    Баллы
                                 </span>
 
                                 <span className="attempt-stat-value">
@@ -214,7 +214,7 @@ function StudentResultsPage() {
                             <div className="attempt-stat">
 
                                 <span className="attempt-stat-label">
-                                    Percentage
+                                    Процент
                                 </span>
 
                                 <span className="attempt-stat-value">
@@ -228,12 +228,12 @@ function StudentResultsPage() {
                             <div className="attempt-stat">
 
                                 <span className="attempt-stat-label">
-                                    Duration
+                                    Длительность
                                 </span>
 
                                 <span className="attempt-stat-value">
 
-                                    {result.duration_minutes} min
+                                    {result.duration_minutes} мин.
 
                                 </span>
 
@@ -250,7 +250,7 @@ function StudentResultsPage() {
                                 )
                             }
                         >
-                            Open Result
+                            Открыть результат
                         </button>
 
                     </div>

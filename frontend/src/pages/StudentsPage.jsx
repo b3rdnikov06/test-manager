@@ -1,3 +1,4 @@
+import { getErrorText } from '../utils/uiText';
 import {
     useEffect,
     useState
@@ -53,8 +54,7 @@ function StudentsPage() {
             } catch (err) {
 
                 showError(
-                    err.response?.data?.error ||
-                    'Failed to load students'
+                    getErrorText(err.response?.data?.error, 'Не удалось загрузить список студентов. Попробуйте ещё раз.')
                 );
 
             } finally {
@@ -71,7 +71,7 @@ function StudentsPage() {
 
         return (
             <p>
-                Loading...
+                Загрузка…
             </p>
         );
     }
@@ -90,13 +90,13 @@ function StudentsPage() {
             <div className="page-header">
 
                 <h1 className="page-title">
-                    Students
+                    Студенты
                 </h1>
 
                 <p className="card-description">
 
-                    Manage students
-                    and view their results
+                    Управляйте списком студентов
+                    и просматривайте их результаты
 
                 </p>
 
@@ -109,11 +109,11 @@ function StudentsPage() {
                         <div className="empty-state">
 
                             <h2>
-                                No students yet
+                                Пока нет студентов.
                             </h2>
 
                             <p>
-                                Students will appear here
+                                Зарегистрировавшиеся студенты появятся здесь.
                             </p>
 
                         </div>
@@ -140,7 +140,7 @@ function StudentsPage() {
 
                                                             <img
                                                                 src={student.avatar}
-                                                                alt="Avatar"
+                                                                alt="Аватар"
                                                             />
 
                                                         ) : (
@@ -192,7 +192,7 @@ function StudentsPage() {
                                                 )
                                             }
                                         >
-                                            View Results
+                                            Посмотреть результаты
                                         </button>
 
                                     </div>

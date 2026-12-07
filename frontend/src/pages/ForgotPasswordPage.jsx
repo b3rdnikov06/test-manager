@@ -46,7 +46,7 @@ function ForgotPasswordPage() {
             ).toString();
 
         setMessage(
-            'Sending code...'
+            'Отправляем код…'
         );
 
         setTimeout(() => {
@@ -54,7 +54,7 @@ function ForgotPasswordPage() {
             setGeneratedCode(mockCode);
 
             setMessage(
-                `Demo code: ${mockCode}`
+                `Демонстрационный код: ${mockCode}`
             );
 
             setShowResetForm(true);
@@ -69,7 +69,7 @@ function ForgotPasswordPage() {
         if (code !== generatedCode) {
 
             setMessage(
-                'Invalid code'
+                'Неверный код. Проверьте его и попробуйте ещё раз.'
             );
 
             return;
@@ -78,7 +78,7 @@ function ForgotPasswordPage() {
         if (newPassword.length < 8) {
 
             setMessage(
-                'Password must contain at least 8 characters'
+                'Пароль должен содержать не менее 8 символов.'
             );
         
             return;
@@ -87,7 +87,7 @@ function ForgotPasswordPage() {
         if (newPassword !== confirmPassword) {
 
             setMessage(
-                'Passwords do not match'
+                'Пароли не совпадают.'
             );
 
             return;
@@ -102,14 +102,21 @@ function ForgotPasswordPage() {
                 });
         
             setMessage(
-                data.message
+                data.message === 'Password reset successful'
+                    ? 'Пароль успешно изменён.'
+                    : data.message
             );
         
         } catch (err) {
         
             setMessage(
-                err.response?.data?.error ||
-                'Failed to reset password'
+                err.response?.data?.error === 'User not found'
+                    ? 'Аккаунт с таким адресом не найден.'
+                    : err.response?.data?.error === 'All fields are required'
+                        ? 'Заполните все поля.'
+                        : err.response?.data?.error === 'Password must contain at least 8 characters'
+                            ? 'Пароль должен содержать не менее 8 символов.'
+                            : 'Не удалось изменить пароль. Попробуйте ещё раз.'
             );
         }
     }
@@ -125,26 +132,26 @@ function ForgotPasswordPage() {
                     <div className="auth-banner">
     
                         <h1 className="banner-title">
-                            Password Recovery
+                            Восстановление пароля
                         </h1>
     
                         <p className="banner-subtitle">
-                            Restore access to your account
-                            quickly and securely.
+                            Быстро и безопасно восстановите
+                            доступ к своему аккаунту.
                         </p>
     
                         <div className="banner-features">
     
                             <div className="feature-item">
-                                Secure password reset
+                                Безопасная смена пароля
                             </div>
     
                             <div className="feature-item">
-                                Fast recovery process
+                                Быстрое восстановление доступа
                             </div>
     
                             <div className="feature-item">
-                                Modern user experience
+                                Простой и понятный интерфейс
                             </div>
     
                         </div>
@@ -154,11 +161,11 @@ function ForgotPasswordPage() {
                     <div className="auth-card">
 
                     <h1 className="auth-title">
-                        Forgot Password
+                        Забыли пароль?
                     </h1>
 
                     <p className="auth-subtitle">
-                        Enter your email address
+                        Введите адрес электронной почты
                     </p>
 
                     <div>
@@ -166,7 +173,7 @@ function ForgotPasswordPage() {
                     <input
                         className="input"
                         type="email"
-                        placeholder="Email"
+                        placeholder="Электронная почта"
                         value={email}
                         onChange={e =>
                             setEmail(
@@ -185,7 +192,7 @@ function ForgotPasswordPage() {
                             type="button"
                             onClick={handleSendCode}
                         >
-                            Send Code
+                            Отправить код
                         </button>
 
                     )
@@ -203,7 +210,7 @@ function ForgotPasswordPage() {
                             <input
                                 className="input"
                                 type="text"
-                                placeholder="Code"
+                                placeholder="Код подтверждения"
                                 value={code}
                                 onChange={e =>
                                     setCode(
@@ -215,7 +222,7 @@ function ForgotPasswordPage() {
                             <input
                                 className="input"
                                 type="password"
-                                placeholder="New password"
+                                placeholder="Новый пароль"
                                 value={newPassword}
                                 onChange={e =>
                                     setNewPassword(
@@ -227,7 +234,7 @@ function ForgotPasswordPage() {
                             <input
                                 className="input"
                                 type="password"
-                                placeholder="Confirm password"
+                                placeholder="Повторите новый пароль"
                                 value={confirmPassword}
                                 onChange={e =>
                                     setConfirmPassword(
@@ -240,7 +247,7 @@ function ForgotPasswordPage() {
                                 className="btn-primary auth-btn"
                                 type="submit"
                             >
-                                Reset Password
+                                Изменить пароль
                             </button>
 
                         </form>
@@ -251,14 +258,14 @@ function ForgotPasswordPage() {
                     className="auth-link"
                     to="/login"
                 >
-                    Back to Login
+                    Вернуться ко входу
                 </Link>
 
                 <Link
                     className="forgot-password-link"
                     to="/register"
                 >
-                    Create account
+                    Создать аккаунт
                 </Link>
 
                 </div>

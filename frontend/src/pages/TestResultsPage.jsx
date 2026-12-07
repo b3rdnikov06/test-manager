@@ -1,3 +1,4 @@
+import { getErrorText } from '../utils/uiText';
 import {
     useEffect,
     useState
@@ -57,8 +58,7 @@ function TestResultsPage() {
             } catch (err) {
 
                 showError(
-                    err.response?.data?.error ||
-                    'Failed to load results'
+                    getErrorText(err.response?.data?.error, 'Не удалось загрузить результаты. Попробуйте ещё раз.')
                 );
 
             } finally {
@@ -75,7 +75,7 @@ function TestResultsPage() {
 
         return (
             <p>
-                Loading results...
+                Загружаем результаты…
             </p>
         );
     }
@@ -92,7 +92,7 @@ function TestResultsPage() {
             />
 
             <h1 className="page-title">
-                Test Results
+                Результаты теста
             </h1>
 
             <div className="student-profile-card">
@@ -104,7 +104,7 @@ function TestResultsPage() {
                     </h2>
 
                     <p>
-                        Published test analytics
+                        Статистика по опубликованному тесту
                     </p>
 
                 </div>
@@ -116,7 +116,7 @@ function TestResultsPage() {
                     ? (
 
                         <div className="empty-state">
-                            No attempts yet
+                            Пока нет попыток прохождения.
                         </div>
 
                     )
@@ -141,7 +141,7 @@ function TestResultsPage() {
 
                                                     <img
                                                         src={attempt.avatar}
-                                                        alt="Avatar"
+                                                        alt="Аватар"
                                                     />
 
                                                 ) : (
@@ -167,7 +167,7 @@ function TestResultsPage() {
                                         </h3>
 
                                         <p>
-                                            Student attempt
+                                            Попытка студента
                                         </p>
 
                                     </div>
@@ -179,7 +179,7 @@ function TestResultsPage() {
                                     <div className="attempt-stat">
 
                                         <span className="attempt-stat-label">
-                                            Score
+                                            Баллы
                                         </span>
 
                                         <span className="attempt-stat-value">
@@ -195,7 +195,7 @@ function TestResultsPage() {
                                     <div className="attempt-stat">
 
                                         <span className="attempt-stat-label">
-                                            Percentage
+                                            Процент
                                         </span>
 
                                         <span className="attempt-stat-value">
@@ -217,7 +217,7 @@ function TestResultsPage() {
                                         )
                                     }
                                 >
-                                    Open Result
+                                    Открыть результат
                                 </button>
 
                             </div>

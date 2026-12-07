@@ -1,3 +1,4 @@
+import { getErrorText } from '../utils/uiText';
 import {
     useEffect,
     useState
@@ -74,8 +75,7 @@ function TestsPage() {
         } catch (err) {
     
             showError(
-                err.response?.data?.error ||
-                'Failed to start test'
+                getErrorText(err.response?.data?.error, 'Не удалось начать тест. Попробуйте ещё раз.')
             );
         }
     }
@@ -94,8 +94,7 @@ function TestsPage() {
             } catch (err) {
 
                 showError(
-                    err.response?.data?.error ||
-                    'Failed to load tests'
+                    getErrorText(err.response?.data?.error, 'Не удалось загрузить тесты. Попробуйте ещё раз.')
                 );
 
             } finally {
@@ -126,7 +125,7 @@ function TestsPage() {
             : tests;
 
     if (loading) {
-        return <p>Loading tests...</p>;
+        return <p>Загружаем тесты…</p>;
     }
 
     return (
@@ -140,7 +139,7 @@ function TestsPage() {
                 }
             />
 
-            <h1>Available Tests</h1>
+            <h1>Доступные тесты</h1>
 
             {
                 user?.role === 'student' && (
@@ -154,7 +153,7 @@ function TestsPage() {
                             setSearchParams({})
                         }
                     >
-                        All
+                        Все
                     </button>
 
                     <button
@@ -166,7 +165,7 @@ function TestsPage() {
                             })
                         }
                     >
-                        Completed
+                        Завершённые
                     </button>
 
                     <button
@@ -178,7 +177,7 @@ function TestsPage() {
                             })
                         }
                     >
-                        In Progress
+                        В процессе
                     </button>
 
                     <button
@@ -190,7 +189,7 @@ function TestsPage() {
                             })
                         }
                     >
-                        Not Started
+                        Не начат
                     </button>
 
                 </div>
@@ -204,12 +203,12 @@ function TestsPage() {
                         <p>
                             {
                                 status === 'completed'
-                                    ? 'No completed tests yet'
+                                    ? 'Пока нет завершённых тестов.'
                                     : status === 'progress'
-                                        ? 'No tests in progress'
+                                        ? 'Нет тестов, которые сейчас проходят.'
                                         : status === 'not-started'
-                                            ? 'No not started tests'
-                                            : 'No tests available'
+                                            ? 'Нет тестов, которые ещё не начаты.'
+                                            : 'Пока нет доступных тестов.'
                             }
                         </p>
 
@@ -239,10 +238,10 @@ function TestsPage() {
 
                                             {
                                                 !test.attempt_id
-                                                    ? 'Not Started'
+                                                    ? 'Не начат'
                                                     : test.is_completed
-                                                        ? 'Completed'
-                                                        : 'In Progress'
+                                                        ? 'Завершён'
+                                                        : 'В процессе'
                                             }
 
                                         </p>
@@ -254,11 +253,11 @@ function TestsPage() {
                                 </p>
 
                                 <p className="test-time">
-                                    Time limit:
+                                    Время на прохождение:
                                     {' '}
                                     {test.time_limit}
                                     {' '}
-                                    min
+                                    мин.
                                 </p>
 
                                 {
@@ -276,7 +275,7 @@ function TestsPage() {
                                                     )
                                                 }
                                             >
-                                                View Results
+                                                Посмотреть результаты
                                             </button>
                                 
                                             <button
@@ -288,7 +287,7 @@ function TestsPage() {
                                                     )
                                                 }
                                             >
-                                                View Test
+                                                Посмотреть тест
                                             </button>
                                 
                                         </div>
@@ -309,7 +308,7 @@ function TestsPage() {
                                                 )
                                             }
                                         >
-                                            Start Test
+                                            Начать тест
                                         </button>
                                     )
                                 }
@@ -329,7 +328,7 @@ function TestsPage() {
                                                 )
                                             }
                                         >
-                                            Continue Test
+                                            Продолжить тест
                                         </button>
                                     )
                                 }
@@ -348,7 +347,7 @@ function TestsPage() {
                                                 )
                                             }
                                         >
-                                            View Result
+                                            Посмотреть результат
                                         </button>
                                     )
                                 }

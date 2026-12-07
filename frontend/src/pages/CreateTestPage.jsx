@@ -1,3 +1,4 @@
+import { getErrorText } from '../utils/uiText';
 import {
     useState
 } from 'react';
@@ -67,8 +68,7 @@ function CreateTestPage() {
         } catch (err) {
 
             showError(
-                err.response?.data?.error ||
-                'Failed to create test'
+                getErrorText(err.response?.data?.error, 'Не удалось создать тест. Попробуйте ещё раз.')
             );
         }
     }
@@ -87,7 +87,7 @@ function CreateTestPage() {
             <div className="editor-header">
 
                 <h1 className="page-title">
-                    Create Test
+                    Создать тест
                 </h1>
 
             </div>
@@ -95,7 +95,7 @@ function CreateTestPage() {
             <div className="editor-card">
 
                 <h2 className="editor-section-title">
-                    Test Information
+                    Информация о тесте
                 </h2>
 
                 <form
@@ -106,7 +106,7 @@ function CreateTestPage() {
                     <input
                         className="input"
                         type="text"
-                        placeholder="Test title"
+                        placeholder="Название теста"
                         value={title}
                         onChange={e =>
                             setTitle(
@@ -117,7 +117,7 @@ function CreateTestPage() {
 
                     <textarea
                         className="input"
-                        placeholder="Description"
+                        placeholder="Описание"
                         value={description}
                         onChange={e =>
                             setDescription(
@@ -143,7 +143,7 @@ function CreateTestPage() {
                         className="btn-primary"
                         type="submit"
                     >
-                        Create Test
+                        Создать тест
                     </button>
 
                 </form>

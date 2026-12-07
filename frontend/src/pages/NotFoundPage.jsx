@@ -1,5 +1,5 @@
 function NotFoundPage() {
-    return <h1>Not Found Page</h1>;
+    return <h1>Страница не найдена</h1>;
 }
 
 export default NotFoundPage;

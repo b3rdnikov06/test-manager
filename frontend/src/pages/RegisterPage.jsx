@@ -16,6 +16,7 @@ import ErrorToast
 import {
     Link
 } from 'react-router-dom';
+import { getAuthErrorText } from '../utils/authErrorText';
 
 function RegisterPage() {
 
@@ -60,10 +61,10 @@ function RegisterPage() {
 
         } catch (err) {
 
-            setError(
-                err.response?.data?.error ||
-                'Registration failed'
-            );
+            setError(getAuthErrorText(
+                err.response?.data?.error,
+                'Не удалось создать аккаунт. Проверьте данные и попробуйте ещё раз.'
+            ));
             
             setTimeout(() => {
             
@@ -84,26 +85,26 @@ function RegisterPage() {
                     <div className="auth-banner">
     
                         <h1 className="banner-title">
-                            Join TestSystem
+                            Присоединяйтесь к ТестМенеджеру
                         </h1>
     
                         <p className="banner-subtitle">
-                            Create tests, manage students
-                            and track results easily.
+                            Создавайте тесты, работайте со студентами
+                            и удобно отслеживайте результаты.
                         </p>
     
                         <div className="banner-features">
     
                             <div className="feature-item">
-                                Smart testing platform
+                                Удобная платформа для тестирования
                             </div>
     
                             <div className="feature-item">
-                                Student analytics
+                                Аналитика успеваемости
                             </div>
     
                             <div className="feature-item">
-                                Clean modern interface
+                                Простой и понятный интерфейс
                             </div>
     
                         </div>
@@ -113,11 +114,11 @@ function RegisterPage() {
                     <div className="auth-card">
 
                     <h1 className="auth-title">
-                        Create Account
+                        Создать аккаунт
                     </h1>
 
                     <p className="auth-subtitle">
-                        Register your account
+                        Заполните данные для регистрации
                     </p>
 
                     <form
@@ -128,7 +129,7 @@ function RegisterPage() {
                         <input
                             className="input"
                             type="text"
-                            placeholder="First name"
+                            placeholder="Имя"
                             value={firstName}
                             onChange={e =>
                                 setFirstName(
@@ -140,7 +141,7 @@ function RegisterPage() {
                         <input
                             className="input"
                             type="text"
-                            placeholder="Last name"
+                            placeholder="Фамилия"
                             value={lastName}
                             onChange={e =>
                                 setLastName(
@@ -152,7 +153,7 @@ function RegisterPage() {
                             <input
                                 className="input"
                                 type="email"
-                                placeholder="Email"
+                                placeholder="Электронная почта"
                                 value={email}
                                 onChange={e =>
                                     setEmail(
@@ -164,7 +165,7 @@ function RegisterPage() {
                             <input
                                 className="input"
                                 type="password"
-                                placeholder="Password"
+                                placeholder="Пароль (не менее 8 символов)"
                                 value={password}
                                 onChange={e =>
                                     setPassword(
@@ -186,11 +187,11 @@ function RegisterPage() {
                             >
 
                                 <option value="student">
-                                    Student
+                                    Студент
                                 </option>
 
                                 <option value="teacher">
-                                    Teacher
+                                    Преподаватель
                                 </option>
 
                             </select>
@@ -201,7 +202,7 @@ function RegisterPage() {
                             className="btn-primary auth-btn"
                             type="submit"
                         >
-                            Register
+                            Зарегистрироваться
                         </button>
 
                     </form>
@@ -210,7 +211,7 @@ function RegisterPage() {
                         className="auth-link"
                         to="/login"
                     >
-                        Already have an account?
+                        Уже есть аккаунт? Войти
                     </Link>
 
                     <ErrorToast

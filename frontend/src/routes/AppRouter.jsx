@@ -21,11 +21,21 @@ import StudentsPage from '../pages/StudentsPage';
 import StudentResultsPage from '../pages/StudentResultsPage';
 import ProfilePage from '../pages/ProfilePage';
 import ForgotPasswordPage from '../pages/ForgotPasswordPage';
+import HomePage from '../pages/HomePage';
 
 function AppRouter() {
     return (
         <BrowserRouter>
             <Routes>
+
+                <Route
+                    path="/"
+                    element={
+                        <MainLayout>
+                            <HomePage />
+                        </MainLayout>
+                    }
+                />
 
                  <Route
                     path="/forgot-password"

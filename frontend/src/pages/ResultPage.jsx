@@ -1,3 +1,4 @@
+import { getErrorText } from '../utils/uiText';
 import {
     useEffect,
     useState
@@ -12,6 +13,7 @@ import {
 } from '../services/resultsService';
 
 import ErrorToast from '../components/ErrorToast';
+import { getQuestionTypeLabel } from '../utils/uiText';
 
 function ResultPage() {
 
@@ -52,8 +54,7 @@ function ResultPage() {
             } catch (err) {
 
                 showError(
-                    err.response?.data?.error ||
-                    'Failed to load result'
+                    getErrorText(err.response?.data?.error, 'Не удалось загрузить результат. Попробуйте ещё раз.')
                 );
 
             } finally {
@@ -67,7 +68,7 @@ function ResultPage() {
     }, [id]);
 
     if (loading) {
-        return <p>Loading result...</p>;
+        return <p>Загружаем результат…</p>;
     }
 
     return (
@@ -82,7 +83,7 @@ function ResultPage() {
             />
 
             <h1 className="page-title">
-                Attempt Result
+                Результат попытки
             </h1>
 
             <div className="result-summary">
@@ -90,7 +91,7 @@ function ResultPage() {
                 <div className="summary-card">
 
                     <span className="summary-label">
-                        Attempt ID
+                        Номер попытки
                     </span>
 
                     <span className="summary-value">
@@ -102,7 +103,7 @@ function ResultPage() {
                 <div className="summary-card">
 
                     <span className="summary-label">
-                        Student ID
+                        Номер студента
                     </span>
 
                     <span className="summary-value">
@@ -114,7 +115,7 @@ function ResultPage() {
                 <div className="summary-card">
 
                     <span className="summary-label">
-                        Score
+                        Баллы
                     </span>
 
                     <span className="summary-value">
@@ -130,7 +131,7 @@ function ResultPage() {
                 <div className="summary-card">
 
                     <span className="summary-label">
-                        Percentage
+                        Процент
                     </span>
 
                     <span className="summary-value">
@@ -160,7 +161,7 @@ function ResultPage() {
 
                         <div className="question-type">
 
-                            {question.type}
+                            {getQuestionTypeLabel(question.type)}
 
                         </div>
 
@@ -175,7 +176,7 @@ function ResultPage() {
                                         <div className="text-answer-top">
                         
                                             <span className="text-answer-label">
-                                                Student Answer
+                                                Ответ студента
                                             </span>
                         
                                             {
@@ -190,7 +191,7 @@ function ResultPage() {
                                                             correct-tag
                                                         "
                                                     >
-                                                        Correct
+                                                        Правильный ответ
                                                     </span>
                                                 )
                                             }
@@ -201,7 +202,7 @@ function ResultPage() {
                         
                                             {
                                                 question.text_answer ||
-                                                'No answer'
+                                                'Нет ответа'
                                             }
                         
                                         </p>
@@ -213,7 +214,7 @@ function ResultPage() {
                                         <div className="text-answer-top">
                         
                                             <span className="text-answer-label">
-                                                Correct Answer
+                                                Правильный ответ
                                             </span>
                         
                                         </div>
@@ -223,7 +224,7 @@ function ResultPage() {
                                             {
                                                 question.answers.find(
                                                     answer => answer.is_correct
-                                                )?.text || 'No correct answer'
+                                                )?.text || 'Правильный ответ не задан'
                                             }
                         
                                         </p>
@@ -281,7 +282,7 @@ function ResultPage() {
                                                                 }
                                                             `}
                                                         >
-                                                            Selected
+                                                            Выбрано
                                                         </span>
                                                     )
                                                 }
@@ -295,7 +296,7 @@ function ResultPage() {
                                                                 correct-tag
                                                             "
                                                         >
-                                                            Correct
+                                                            Правильный ответ
                                                         </span>
                                                     )
                                                 }

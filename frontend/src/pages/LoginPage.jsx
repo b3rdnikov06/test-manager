@@ -9,6 +9,7 @@ import { loginUser }
 
 import { useAuth }
     from '../context/AuthContext';
+import { getAuthErrorText } from '../utils/authErrorText';
 
 function LoginPage() {
 
@@ -50,9 +51,10 @@ function LoginPage() {
 
             if (err.response?.data?.error) {
 
-                setError(
-                    err.response.data.error
-                );
+                setError(getAuthErrorText(
+                    err.response.data.error,
+                    'Не удалось войти. Проверьте данные и попробуйте ещё раз.'
+                ));
 
                 setShowError(true);
 
@@ -64,7 +66,7 @@ function LoginPage() {
 
             } else {
 
-                setError('Login failed');
+                setError('Не удалось войти. Проверьте подключение и попробуйте ещё раз.');
 
                 setShowError(true);
 
@@ -91,26 +93,26 @@ function LoginPage() {
                     <div className="auth-banner">
         
                         <h1 className="banner-title">
-                            Welcome to TestSystem
+                            Добро пожаловать в ТестМенеджер
                         </h1>
         
                         <p className="banner-subtitle">
-                            Create tests, manage students,
-                            and track results in one place.
+                            Создавайте тесты, работайте со студентами
+                            и отслеживайте результаты в одном месте.
                         </p>
         
                         <div className="banner-features">
         
                             <div className="feature-item">
-                                Modern testing platform
+                                Удобная платформа для тестирования
                             </div>
         
                             <div className="feature-item">
-                                Student analytics
+                                Аналитика успеваемости
                             </div>
         
                             <div className="feature-item">
-                                Fast and intuitive interface
+                                Простой и понятный интерфейс
                             </div>
         
                         </div>
@@ -120,11 +122,11 @@ function LoginPage() {
                     <div className="auth-card">
         
                         <h1 className="auth-title">
-                            Welcome Back
+                            С возвращением!
                         </h1>
         
                         <p className="auth-subtitle">
-                            Login to your account
+                            Войдите в свой аккаунт
                         </p>
         
                         <form onSubmit={handleSubmit}>
@@ -132,7 +134,7 @@ function LoginPage() {
                             <input
                                 className="input"
                                 type="email"
-                                placeholder="Email"
+                                placeholder="Электронная почта"
                                 value={email}
                                 onChange={(e) =>
                                     setEmail(e.target.value)
@@ -142,7 +144,7 @@ function LoginPage() {
                             <input
                                 className="input"
                                 type="password"
-                                placeholder="Password"
+                                placeholder="Пароль"
                                 value={password}
                                 onChange={(e) =>
                                     setPassword(e.target.value)
@@ -153,7 +155,7 @@ function LoginPage() {
                                 className="btn-primary auth-btn"
                                 type="submit"
                             >
-                                Login
+                                Войти
                             </button>
         
                         </form>
@@ -162,14 +164,14 @@ function LoginPage() {
                             className="auth-link"
                             to="/register"
                         >
-                            Create account
+                            Создать аккаунт
                         </Link>
         
                         <Link
                             className="forgot-password-link"
                             to="/forgot-password"
                         >
-                            Forgot password?
+                            Забыли пароль?
                         </Link>
         
                     </div>

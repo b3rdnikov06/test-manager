@@ -34,6 +34,7 @@ function ErrorToast({
             <button
                 className="error-toast-close"
                 onClick={onClose}
+                aria-label="Закрыть уведомление"
             >
                 ✕
             </button>

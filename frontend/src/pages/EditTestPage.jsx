@@ -1,3 +1,4 @@
+import { getErrorText } from '../utils/uiText';
 import {
     useEffect,
     useState
@@ -19,6 +20,7 @@ import {
 } from '../services/testsService';
 
 import ErrorToast from '../components/ErrorToast';
+import { getQuestionTypeLabel } from '../utils/uiText';
 
 function EditTestPage() {
 
@@ -128,8 +130,7 @@ function EditTestPage() {
             } catch (err) {
 
                 showError(
-                    err.response?.data?.error ||
-                    'Failed to load test'
+                    getErrorText(err.response?.data?.error, 'Не удалось загрузить тест. Попробуйте ещё раз.')
                 );
 
             } finally {
@@ -161,7 +162,7 @@ function EditTestPage() {
             );
 
             showSuccess(
-                'Test successfully saved'
+                'Тест успешно сохранён.'
             );
 
             setTestData(updated);
@@ -173,8 +174,7 @@ function EditTestPage() {
         } catch (err) {
     
             showError(
-                err.response?.data?.error ||
-                'Failed to create question'
+                getErrorText(err.response?.data?.error, 'Не удалось добавить вопрос. Попробуйте ещё раз.')
             );
         }
     }
@@ -235,7 +235,7 @@ function EditTestPage() {
             );
 
             showSuccess(
-                'Test successfully saved'
+                'Тест успешно сохранён.'
             );
     
             setEditingQuestionId(null);
@@ -243,7 +243,7 @@ function EditTestPage() {
             setEditingQuestionText('');
 
             showSuccess(
-                'Question successfully updated'
+                'Вопрос успешно обновлён.'
             );
     
         } catch (err) {
@@ -251,8 +251,7 @@ function EditTestPage() {
             console.log(err);
     
             showError(
-                err.response?.data?.error ||
-                'Failed to update question'
+                getErrorText(err.response?.data?.error, 'Не удалось изменить вопрос. Попробуйте ещё раз.')
             );
         }
     }
@@ -278,14 +277,13 @@ function EditTestPage() {
             );
 
             showSuccess(
-                'Test successfully saved'
+                'Тест успешно сохранён.'
             );
     
         } catch (err) {
     
             showError(
-                err.response?.data?.error ||
-                'Failed to update test'
+                getErrorText(err.response?.data?.error, 'Не удалось сохранить тест. Попробуйте ещё раз.')
             );
         }
     }
@@ -310,14 +308,13 @@ function EditTestPage() {
             );
 
             showSuccess(
-                'Test successfully saved'
+                'Тест успешно сохранён.'
             );
     
         } catch (err) {
     
             showError(
-                err.response?.data?.error ||
-                'Failed to delete question'
+                getErrorText(err.response?.data?.error, 'Не удалось удалить вопрос. Попробуйте ещё раз.')
             );
         }
     }
@@ -342,14 +339,13 @@ function EditTestPage() {
             );
 
             showSuccess(
-                'Test successfully saved'
+                'Тест успешно сохранён.'
             );
     
         } catch (err) {
     
             showError(
-                err.response?.data?.error ||
-                'Failed to delete answer'
+                getErrorText(err.response?.data?.error, 'Не удалось удалить ответ. Попробуйте ещё раз.')
             );
         }
     }
@@ -385,7 +381,7 @@ function EditTestPage() {
             );
 
             showSuccess(
-                'Test successfully saved'
+                'Тест успешно сохранён.'
             );
     
             setAnswerInputs(prev => ({
@@ -402,8 +398,7 @@ function EditTestPage() {
             console.log(err);
     
             showError(
-                err.response?.data?.error ||
-                'Failed to create answer'
+                getErrorText(err.response?.data?.error, 'Не удалось добавить ответ. Попробуйте ещё раз.')
             );
         }
     }
@@ -424,21 +419,20 @@ function EditTestPage() {
             );
 
             showSuccess(
-                'Test successfully saved'
+                'Тест успешно сохранён.'
             );
     
         } catch (err) {
     
             showError(
-                err.response?.data?.error ||
-                'Failed to publish test'
+                getErrorText(err.response?.data?.error, 'Не удалось опубликовать тест. Попробуйте ещё раз.')
             );
 
         }
     }
 
     if (loading) {
-        return <p>Loading...</p>;
+        return <p>Загрузка…</p>;
     }
 
     return (
@@ -463,7 +457,7 @@ function EditTestPage() {
             <div className="editor-header">
     
                 <h1 className="page-title">
-                    Test Editor
+                    Редактор теста
                 </h1>
     
             </div>
@@ -471,7 +465,7 @@ function EditTestPage() {
             <div className="editor-card">
     
                 <h2 className="editor-section-title">
-                    Test Settings
+                    Настройки теста
                 </h2>
     
                 <input
@@ -483,7 +477,7 @@ function EditTestPage() {
                             e.target.value
                         )
                     }
-                    placeholder="Test title"
+                    placeholder="Название теста"
                 />
     
                 <textarea
@@ -494,7 +488,7 @@ function EditTestPage() {
                             e.target.value
                         )
                     }
-                    placeholder="Description"
+                    placeholder="Описание"
                 />
     
                 <input
@@ -515,7 +509,7 @@ function EditTestPage() {
                     type="button"
                     onClick={handleUpdateTest}
                 >
-                    Save Test
+                    Сохранить тест
                 </button>
     
             </div>
@@ -526,7 +520,7 @@ function EditTestPage() {
                     <div className="editor-card">
     
                         <h2 className="editor-section-title">
-                            Add Question
+                            Добавить вопрос
                         </h2>
     
                         <form
@@ -539,7 +533,7 @@ function EditTestPage() {
                             <input
                                 className="input"
                                 type="text"
-                                placeholder="Question text"
+                                placeholder="Текст вопроса"
                                 value={questionText}
                                 onChange={e =>
                                     setQuestionText(
@@ -559,15 +553,15 @@ function EditTestPage() {
                             >
     
                                 <option value="single">
-                                    Single
+                                    Один вариант ответа
                                 </option>
     
                                 <option value="multiple">
-                                    Multiple
+                                    Несколько вариантов ответа
                                 </option>
     
                                 <option value="text">
-                                    Text
+                                    Текстовый ответ
                                 </option>
     
                             </select>
@@ -576,7 +570,7 @@ function EditTestPage() {
                                 className="btn-primary"
                                 type="submit"
                             >
-                                Add Question
+                                Добавить вопрос
                             </button>
     
                         </form>
@@ -621,7 +615,7 @@ function EditTestPage() {
                                             )
                                         }
                                     >
-                                        Save
+                                        Сохранить
                                     </button>
     
                                 </div>
@@ -643,10 +637,10 @@ function EditTestPage() {
     
                                         <p className="card-description">
     
-                                            Type:
+                                            Тип вопроса:
                                             {' '}
     
-                                            {question.type}
+                                            {getQuestionTypeLabel(question.type)}
     
                                         </p>
     
@@ -663,7 +657,7 @@ function EditTestPage() {
                                                 )
                                             }
                                         >
-                                            Edit
+                                            Изменить
                                         </button>
     
                                         {
@@ -678,7 +672,7 @@ function EditTestPage() {
                                                         )
                                                     }
                                                 >
-                                                    Delete
+                                                    Удалить
                                                 </button>
                                             )
                                         }
@@ -716,7 +710,7 @@ function EditTestPage() {
                                                             correct-tag
                                                         "
                                                     >
-                                                        Correct
+                                                        Правильный ответ
                                                     </span>
                                                 )
                                             }
@@ -735,7 +729,7 @@ function EditTestPage() {
                                                         )
                                                     }
                                                 >
-                                                    Delete
+                                                    Удалить
                                                 </button>
                                             )
                                         }
@@ -754,7 +748,7 @@ function EditTestPage() {
                                     <input
                                         className="input"
                                         type="text"
-                                        placeholder="Answer text"
+                                        placeholder="Текст ответа"
                                         value={
                                             answerInputs[
                                                 question.id
@@ -790,7 +784,7 @@ function EditTestPage() {
                                                     }
                                                 />
     
-                                                Correct answer
+                                                Правильный ответ
     
                                             </label>
                                         )
@@ -805,7 +799,7 @@ function EditTestPage() {
                                             )
                                         }
                                     >
-                                        Add Answer
+                                        Добавить ответ
                                     </button>
     
                                 </div>
@@ -828,7 +822,7 @@ function EditTestPage() {
                                 handlePublishTest
                             }
                         >
-                            Publish Test
+                            Опубликовать тест
                         </button>
     
                     </div>

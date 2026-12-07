@@ -1,3 +1,4 @@
+import { getErrorText } from '../utils/uiText';
 import {
     useAuth
 } from '../context/AuthContext';
@@ -13,6 +14,7 @@ import {
 
 import ErrorToast
     from '../components/ErrorToast';
+import { getRoleLabel } from '../utils/uiText';
 
 function ProfilePage() {
 
@@ -84,7 +86,7 @@ function ProfilePage() {
                 });
     
             setMessage(
-                'Profile updated'
+                'Профиль обновлён.'
             );
 
             login(data.token);
@@ -92,8 +94,7 @@ function ProfilePage() {
         } catch (err) {
     
             setError(
-                err.response?.data?.error ||
-                'Failed to update profile'
+                getErrorText(err.response?.data?.error, 'Не удалось обновить профиль. Попробуйте ещё раз.')
             );
         }
     }
@@ -115,7 +116,7 @@ function ProfilePage() {
                 });
     
             setMessage(
-                'Password updated'
+                'Пароль изменён.'
             );
 
             login(data.token);
@@ -127,8 +128,7 @@ function ProfilePage() {
         } catch (err) {
     
             setError(
-                err.response?.data?.error ||
-                'Failed to update password'
+                getErrorText(err.response?.data?.error, 'Не удалось изменить пароль. Попробуйте ещё раз.')
             );
         }
     }
@@ -138,7 +138,7 @@ function ProfilePage() {
         <div className="profile-page">
 
             <h1 className="page-title">
-                My Profile
+                Мой профиль
             </h1>
 
             <div className="profile-card">
@@ -151,7 +151,7 @@ function ProfilePage() {
 
                                 <img
                                     src={user.avatar}
-                                    alt="Avatar"
+                                    alt="Аватар"
                                 />
 
                             ) : (
@@ -180,7 +180,7 @@ function ProfilePage() {
 
                     <span className="profile-role">
 
-                        {user?.role}
+                        {getRoleLabel(user?.role)}
 
                     </span>
 
@@ -193,7 +193,7 @@ function ProfilePage() {
                 <div className="settings-card">
 
                 <h2 className="section-title">
-                    Edit Profile
+                    Изменить профиль
                 </h2>
 
                     <form
@@ -205,7 +205,7 @@ function ProfilePage() {
                             <input
                                 className="input"
                                 type="text"
-                                placeholder="First name"
+                                placeholder="Имя"
                                 value={firstName}
                                 onChange={e =>
                                     setFirstName(
@@ -221,7 +221,7 @@ function ProfilePage() {
                             <input
                                 className="input"
                                 type="text"
-                                placeholder="Last name"
+                                placeholder="Фамилия"
                                 value={lastName}
                                 onChange={e =>
                                     setLastName(
@@ -237,7 +237,7 @@ function ProfilePage() {
                             <input
                                 className="input"
                                 type="text"
-                                placeholder="Avatar URL"
+                                placeholder="Ссылка на аватар"
                                 value={avatar}
                                 onChange={e =>
                                     setAvatar(
@@ -252,7 +252,7 @@ function ProfilePage() {
                             className="btn-primary"
                             type="submit"
                         >
-                            Edit Profile
+                            Изменить профиль
                         </button>
 
                      </form>
@@ -262,7 +262,7 @@ function ProfilePage() {
             <div className="settings-card">
 
             <h2 className="section-title">
-                Change Password
+                Изменить пароль
             </h2>
 
             <form
@@ -274,7 +274,7 @@ function ProfilePage() {
                             <input
                                 className="input"
                                 type="password"
-                                placeholder="Current password"
+                                placeholder="Текущий пароль"
                                 value={currentPassword}
                                 onChange={e =>
                                     setCurrentPassword(
@@ -290,7 +290,7 @@ function ProfilePage() {
                             <input
                                 className="input"
                                 type="password"
-                                placeholder="New password"
+                                placeholder="Новый пароль"
                                 value={newPassword}
                                 onChange={e =>
                                     setNewPassword(
@@ -306,7 +306,7 @@ function ProfilePage() {
                             <input
                                 className="input"
                                 type="password"
-                                placeholder="Confirm password"
+                                placeholder="Повторите пароль"
                                 value={confirmPassword}
                                 onChange={e =>
                                     setConfirmPassword(
@@ -321,7 +321,7 @@ function ProfilePage() {
                             className="btn-primary"
                             type="submit"
                         >
-                            Change Password
+                            Изменить пароль
                         </button>
 
                     </form>

@@ -15,7 +15,7 @@ function ProtectedRoute({
     } = useAuth();
 
     if (loading) {
-        return <p>Loading...</p>;
+        return <p>Загрузка…</p>;
     }
 
     if (!user) {

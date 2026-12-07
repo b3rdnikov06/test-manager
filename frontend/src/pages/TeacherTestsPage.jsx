@@ -1,3 +1,4 @@
+import { getErrorText } from '../utils/uiText';
 import {
     useEffect,
     useState
@@ -55,8 +56,7 @@ function TeacherTestsPage() {
             } catch (err) {
 
                 showError(
-                    err.response?.data?.error ||
-                    'Failed to load tests'
+                    getErrorText(err.response?.data?.error, 'Не удалось загрузить тесты. Попробуйте ещё раз.')
                 );
 
             } finally {
@@ -86,8 +86,7 @@ function TeacherTestsPage() {
         } catch (err) {
 
             showError(
-                err.response?.data?.error ||
-                'Failed to delete test'
+                getErrorText(err.response?.data?.error, 'Не удалось удалить тест. Попробуйте ещё раз.')
             );
         }
     }
@@ -96,7 +95,7 @@ function TeacherTestsPage() {
 
         return (
             <p>
-                Loading tests...
+                Загружаем тесты…
             </p>
         );
     }
@@ -113,7 +112,7 @@ function TeacherTestsPage() {
             />
 
             <h1 className="page-title">
-                Teacher Tests
+                Мои тесты
             </h1>
 
             {
@@ -121,7 +120,7 @@ function TeacherTestsPage() {
                     ? (
 
                         <div className="empty-state">
-                            No tests created
+                            Вы ещё не создали тесты.
                         </div>
 
                     )
@@ -166,8 +165,8 @@ function TeacherTestsPage() {
 
                                         {
                                             Boolean(test.is_published)
-                                                ? 'Published'
-                                                : 'Draft'
+                                                ? 'Опубликован'
+                                                : 'Черновик'
                                         }
 
                                     </div>
@@ -179,7 +178,7 @@ function TeacherTestsPage() {
                                     <div className="attempt-badge">
 
                                         <span className="attempt-badge-label">
-                                            Attempts
+                                            Попытки
                                         </span>
 
                                         <span className="attempt-badge-value">
@@ -194,7 +193,7 @@ function TeacherTestsPage() {
                                         className="btn-primary"
                                         to={`/tests/${test.id}/edit`}
                                     >
-                                        Edit
+                                        Изменить
                                     </Link>
 
                                     <button
@@ -206,7 +205,7 @@ function TeacherTestsPage() {
                                             )
                                         }
                                     >
-                                        View Test
+                                        Посмотреть тест
                                     </button>
 
                                     {
@@ -222,7 +221,7 @@ function TeacherTestsPage() {
                                                     )
                                                 }
                                             >
-                                                View Results
+                                                Посмотреть результаты
                                             </button>
                                         )
                                     }
@@ -237,7 +236,7 @@ function TeacherTestsPage() {
                                                     handleDeleteTest(test.id)
                                                 }
                                             >
-                                                Delete
+                                                Удалить
                                             </button>
                                         )
                                     }

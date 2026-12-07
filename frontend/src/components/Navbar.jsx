@@ -20,9 +20,9 @@ function Navbar() {
 
             <Link
                 className="navbar-logo"
-                to="/tests"
+                to="/"
             >
-                TestSystem
+                ТестМенеджер
             </Link>
 
             </div>
@@ -37,7 +37,7 @@ function Navbar() {
                                 <nav className="navbar-links">
 
                                     <Link to="/tests">
-                                        Tests
+                                        Тесты
                                     </Link>
 
                                     {
@@ -45,13 +45,13 @@ function Navbar() {
                                             <Link
                                                 to={`/students/${user.id}`}
                                             >
-                                                My Results
+                                                Мои результаты
                                             </Link>
                                         )
                                     }
 
                                     <Link to="/profile">
-                                        My Profile
+                                        Мой профиль
                                     </Link>
 
                                     {
@@ -60,17 +60,17 @@ function Navbar() {
                                                 <Link
                                                     to="/tests/teacher"
                                                 >
-                                                    Teacher Tests
+                                                    Мои тесты
                                                 </Link>
 
                                                 <Link
                                                     to="/tests/create"
                                                 >
-                                                    Create Test
+                                                    Создать тест
                                                 </Link>
 
                                                 <Link to="/students">
-                                                    Students
+                                                    Студенты
                                                 </Link>
                                             </>
                                         )
@@ -87,9 +87,9 @@ function Navbar() {
                                             {
                                                 user.avatar
                                                     ? (
-                                                        <img
+                                                            <img
                                                             src={user.avatar}
-                                                            alt="Avatar"
+                                                            alt="Аватар"
                                                         />
                                                     )
                                                     : (
@@ -113,7 +113,7 @@ function Navbar() {
 
                                             <span className="navbar-role">
 
-                                                {user.role}
+                                                {user.role === 'teacher' ? 'Преподаватель' : 'Студент'}
 
                                             </span>
 
@@ -125,7 +125,7 @@ function Navbar() {
                                         className="logout-btn"
                                         onClick={logout}
                                     >
-                                        Logout
+                                        Выйти
                                     </button>
 
                                 </div>
@@ -137,7 +137,7 @@ function Navbar() {
                                 className="login-link"
                                 to="/login"
                             >
-                                Login
+                                Войти
                             </Link>
                         )
                 }

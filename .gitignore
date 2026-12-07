@@ -1,3 +1,4 @@
 Документация для вуза
 .DS_Store
 backend/node_modules
+.local/mysql/

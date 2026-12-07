@@ -1,3 +1,4 @@
+import { getErrorText } from '../utils/uiText';
 import {
     useEffect,
     useState
@@ -16,6 +17,7 @@ import {
 
 import ErrorToast
     from '../components/ErrorToast';
+import { getQuestionTypeLabel } from '../utils/uiText';
 
 function AttemptPage() {
 
@@ -80,8 +82,7 @@ function AttemptPage() {
             } catch (err) {
 
                 setError(
-                    err.response?.data?.error ||
-                    'Failed to load attempt'
+                    getErrorText(err.response?.data?.error, 'Не удалось загрузить попытку. Попробуйте ещё раз.')
                 );
 
             } finally {
@@ -204,7 +205,7 @@ function AttemptPage() {
 
         const confirmed =
             window.confirm(
-                'Are you sure?\n\nYou cannot change answers after submission.'
+                'Отправить ответы? После отправки их нельзя будет изменить.'
             );
 
         if (!confirmed) {
@@ -268,8 +269,7 @@ function AttemptPage() {
             setIsSubmitting(false);
 
             showError(
-                err.response?.data?.error ||
-                'Failed to submit test'
+                getErrorText(err.response?.data?.error, 'Не удалось отправить ответы. Попробуйте ещё раз.')
             );
         }
     }
@@ -307,7 +307,7 @@ function AttemptPage() {
 
         return (
             <p>
-                Loading...
+                Загрузка…
             </p>
         );
     }
@@ -328,7 +328,7 @@ function AttemptPage() {
                 <div className="empty-state">
 
                     <h1>
-                        Attempt unavailable
+                        Попытка недоступна
                     </h1>
 
                     <p>
@@ -369,7 +369,7 @@ function AttemptPage() {
                 <div className="attempt-timer">
 
                     <span className="attempt-timer-label">
-                        Time Left
+                        Осталось времени
                     </span>
 
                     <span className="attempt-timer-value">
@@ -390,7 +390,7 @@ function AttemptPage() {
                 <div className="attempt-progress-top">
 
                     <span>
-                        Progress
+                        Прогресс
                     </span>
 
                     <span>
@@ -442,7 +442,7 @@ function AttemptPage() {
 
                             <div className="question-type">
 
-                                {question.type}
+                                {getQuestionTypeLabel(question.type)}
 
                             </div>
 
@@ -535,8 +535,8 @@ function AttemptPage() {
                 >
                     {
                         isSubmitting
-                            ? 'Submitting...'
-                            : 'Submit Test'
+                            ? 'Отправляем…'
+                            : 'Отправить ответы'
                     }
                 </button>
 
