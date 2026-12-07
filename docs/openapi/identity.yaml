@@ -1,0 +1,223 @@
+openapi: 3.1.0
+info:
+  title: Identity Service API
+  version: 1.0.0-draft
+  description: Проектный контракт Identity Service. До реализации будет опубликована runtime-спецификация.
+servers:
+  - url: http://localhost:3001/api/v1
+tags:
+  - name: Authentication
+  - name: Users
+paths:
+  /auth/register:
+    post:
+      tags: [Authentication]
+      summary: Регистрация пользователя
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RegisterRequest' }
+      responses:
+        '201': { description: Пользователь создан, content: { application/json: { schema: { $ref: '#/components/schemas/UserProfile' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '409': { description: Email уже зарегистрирован, content: { application/json: { schema: { $ref: '#/components/schemas/ApiError' } } } }
+  /auth/login:
+    post:
+      tags: [Authentication]
+      summary: Вход и выдача токенов
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LoginRequest' }
+      responses:
+        '200': { description: Токены выданы, content: { application/json: { schema: { $ref: '#/components/schemas/TokenPair' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /auth/refresh:
+    post:
+      tags: [Authentication]
+      summary: Обновление пары токенов
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [refreshToken]
+              properties: { refreshToken: { type: string } }
+      responses:
+        '200': { description: Новая пара токенов, content: { application/json: { schema: { $ref: '#/components/schemas/TokenPair' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /auth/password-reset/request:
+    post:
+      tags: [Authentication]
+      summary: Запросить одноразовый код сброса пароля
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties: { email: { type: string, format: email } }
+      responses:
+        '202': { description: Запрос принят; одинаковый ответ возвращается для существующего и неизвестного email }
+        '400': { $ref: '#/components/responses/BadRequest' }
+  /auth/password-reset/confirm:
+    post:
+      tags: [Authentication]
+      summary: Сбросить пароль одноразовым кодом
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, code, newPassword]
+              properties:
+                email: { type: string, format: email }
+                code: { type: string, minLength: 6, maxLength: 10 }
+                newPassword: { type: string, minLength: 8, maxLength: 128 }
+      responses:
+        '204': { description: Пароль сброшен; одноразовый код погашен, все refresh-токены отозваны }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /auth/logout:
+    post:
+      tags: [Authentication]
+      summary: Отзыв refresh-токена текущей сессии
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [refreshToken]
+              properties: { refreshToken: { type: string } }
+      responses:
+        '204': { description: Сессия завершена; access-токен действует не дольше своего короткого срока жизни }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /users/me:
+    get:
+      tags: [Users]
+      summary: Получить профиль текущего пользователя
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: Профиль, content: { application/json: { schema: { $ref: '#/components/schemas/UserProfile' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    patch:
+      tags: [Users]
+      summary: Изменить имя, фамилию или аватар текущего пользователя
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              minProperties: 1
+              properties:
+                firstName: { type: string, minLength: 1, maxLength: 100 }
+                lastName: { type: string, minLength: 1, maxLength: 100 }
+                avatar: { type: [string, 'null'], maxLength: 2048 }
+      responses:
+        '200': { description: Профиль изменён, content: { application/json: { schema: { $ref: '#/components/schemas/UserProfile' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /users/me/password:
+    put:
+      tags: [Users]
+      summary: Сменить пароль текущего пользователя
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [currentPassword, newPassword]
+              properties:
+                currentPassword: { type: string, minLength: 8 }
+                newPassword: { type: string, minLength: 8, maxLength: 128 }
+      responses:
+        '204': { description: Пароль изменён }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /users/students:
+    get:
+      tags: [Users]
+      summary: Список студентов для преподавателя
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: Список профилей без секретных данных, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/UserProfile' } } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
+  schemas:
+    RegisterRequest:
+      type: object
+      required: [email, password, firstName, lastName, role]
+      properties:
+        email: { type: string, format: email, maxLength: 255 }
+        password: { type: string, minLength: 8, maxLength: 128 }
+        firstName: { type: string, minLength: 1, maxLength: 100 }
+        lastName: { type: string, minLength: 1, maxLength: 100 }
+        role: { type: string, enum: [student, teacher] }
+        teacherInviteCode: { type: string, description: Обязателен только для регистрации преподавателя }
+      allOf:
+        - if:
+            properties: { role: { const: teacher } }
+            required: [role]
+          then:
+            required: [teacherInviteCode]
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string, format: email }
+        password: { type: string, minLength: 1 }
+    TokenPair:
+      type: object
+      required: [accessToken, refreshToken, tokenType, expiresIn]
+      properties:
+        accessToken: { type: string }
+        refreshToken: { type: string }
+        tokenType: { type: string, const: Bearer }
+        expiresIn: { type: integer, description: Срок access-токена в секундах }
+    UserProfile:
+      type: object
+      required: [id, firstName, lastName, email, role]
+      properties:
+        id: { type: integer, format: int64 }
+        firstName: { type: string }
+        lastName: { type: string }
+        email: { type: string, format: email }
+        role: { type: string, enum: [student, teacher] }
+        avatar: { type: [string, 'null'] }
+    ApiError:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: string }
+        message: { type: string }
+        details: { type: array, items: { type: object } }
+  responses:
+    BadRequest:
+      description: Некорректный запрос или ошибка валидации
+      content: { application/json: { schema: { $ref: '#/components/schemas/ApiError' } } }
+    Unauthorized:
+      description: Отсутствующий, просроченный или недействительный токен либо неверные учётные данные
+      content: { application/json: { schema: { $ref: '#/components/schemas/ApiError' } } }
+    Forbidden:
+      description: Недостаточно прав
+      content: { application/json: { schema: { $ref: '#/components/schemas/ApiError' } } }

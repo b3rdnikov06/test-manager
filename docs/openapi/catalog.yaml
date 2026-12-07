@@ -1,0 +1,277 @@
+openapi: 3.1.0
+info:
+  title: Test Catalog Service API
+  version: 1.0.0-draft
+  description: Проектный REST-контракт каталога. Правильные ответы доступны только внутреннему gRPC-клиенту Assessment.
+servers:
+  - url: http://localhost:3002/api/v1
+tags:
+  - name: Tests
+  - name: Questions
+security:
+  - bearerAuth: []
+paths:
+  /tests:
+    get:
+      tags: [Tests]
+      summary: Список опубликованных тестов
+      parameters:
+        - { in: query, name: page, schema: { type: integer, minimum: 0, default: 0 } }
+        - { in: query, name: size, schema: { type: integer, minimum: 1, maximum: 100, default: 20 } }
+      responses:
+        '200': { description: Страница публичных тестов, content: { application/json: { schema: { $ref: '#/components/schemas/PageTest' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    post:
+      tags: [Tests]
+      summary: Создать черновик теста преподавателя
+      x-roles: [teacher]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/CreateTestRequest' } } }
+      responses:
+        '201': { description: Черновик создан, content: { application/json: { schema: { $ref: '#/components/schemas/Test' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /tests/mine:
+    get:
+      tags: [Tests]
+      summary: Список тестов текущего преподавателя
+      x-roles: [teacher]
+      responses:
+        '200': { description: Собственные тесты, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Test' } } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /tests/{testId}:
+    parameters:
+      - { in: path, name: testId, required: true, schema: { type: integer, format: int64 } }
+    get:
+      tags: [Tests]
+      summary: Получить тест; полный ключ ответов не возвращается
+      responses:
+        '200': { description: Данные теста в соответствии с правами пользователя, content: { application/json: { schema: { $ref: '#/components/schemas/TestDetails' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    patch:
+      tags: [Tests]
+      summary: Изменить разрешённые поля своего теста
+      x-roles: [teacher]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/UpdateTestRequest' } } }
+      responses:
+        '200': { description: Тест обновлён, content: { application/json: { schema: { $ref: '#/components/schemas/Test' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+    delete:
+      tags: [Tests]
+      summary: Удалить свой тест, если это разрешено его статусом
+      x-roles: [teacher]
+      responses:
+        '204': { description: Тест удалён }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /tests/{testId}/publish:
+    post:
+      tags: [Tests]
+      summary: Опубликовать свой тест после проверки правил
+      x-roles: [teacher]
+      parameters:
+        - { in: path, name: testId, required: true, schema: { type: integer, format: int64 } }
+      responses:
+        '200': { description: Тест опубликован, content: { application/json: { schema: { $ref: '#/components/schemas/Test' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /tests/{testId}/questions:
+    post:
+      tags: [Questions]
+      summary: Добавить вопрос в черновик теста
+      x-roles: [teacher]
+      parameters:
+        - { in: path, name: testId, required: true, schema: { type: integer, format: int64 } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/CreateQuestionRequest' } } }
+      responses:
+        '201': { description: Вопрос создан, content: { application/json: { schema: { $ref: '#/components/schemas/Question' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /questions/{questionId}:
+    parameters:
+      - { in: path, name: questionId, required: true, schema: { type: integer, format: int64 } }
+    patch:
+      tags: [Questions]
+      summary: Изменить вопрос в черновике своего теста
+      x-roles: [teacher]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/UpdateQuestionRequest' } } }
+      responses:
+        '200': { description: Вопрос изменён, content: { application/json: { schema: { $ref: '#/components/schemas/Question' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /questions/{questionId}/answers:
+    post:
+      tags: [Questions]
+      summary: Добавить вариант ответа в вопрос черновика
+      x-roles: [teacher]
+      parameters:
+        - { in: path, name: questionId, required: true, schema: { type: integer, format: int64 } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/AnswerInput' } } }
+      responses:
+        '201': { description: Вариант добавлен; значение correct никогда не возвращается наружу, content: { application/json: { schema: { $ref: '#/components/schemas/AnswerView' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /answers/{answerId}:
+    parameters:
+      - { in: path, name: answerId, required: true, schema: { type: integer, format: int64 } }
+    patch:
+      tags: [Questions]
+      summary: Изменить вариант ответа в черновике
+      x-roles: [teacher]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/AnswerInput' } } }
+      responses:
+        '200': { description: Вариант обновлён, content: { application/json: { schema: { $ref: '#/components/schemas/AnswerView' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+    delete:
+      tags: [Questions]
+      summary: Удалить вариант ответа из черновика
+      x-roles: [teacher]
+      responses:
+        '204': { description: Вариант удалён }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+    delete:
+      tags: [Questions]
+      summary: Удалить вопрос из черновика
+      x-roles: [teacher]
+      responses:
+        '204': { description: Вопрос удалён }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
+  schemas:
+    CreateTestRequest:
+      type: object
+      required: [title, timeLimitMinutes]
+      properties:
+        title: { type: string, minLength: 1, maxLength: 255 }
+        description: { type: [string, 'null'] }
+        timeLimitMinutes: { type: integer, minimum: 5, maximum: 30 }
+        attemptsLimit: { type: integer, minimum: 1, default: 1 }
+    UpdateTestRequest:
+      type: object
+      minProperties: 1
+      properties:
+        title: { type: string, minLength: 1, maxLength: 255 }
+        description: { type: [string, 'null'] }
+        timeLimitMinutes: { type: integer, minimum: 5, maximum: 30 }
+    Test:
+      type: object
+      required: [id, authorId, title, timeLimitMinutes, attemptsLimit, published]
+      properties:
+        id: { type: integer, format: int64 }
+        authorId: { type: integer, format: int64 }
+        title: { type: string }
+        description: { type: [string, 'null'] }
+        timeLimitMinutes: { type: integer }
+        attemptsLimit: { type: integer }
+        published: { type: boolean }
+    TestDetails:
+      allOf:
+        - { $ref: '#/components/schemas/Test' }
+        - type: object
+          properties:
+            questions: { type: array, items: { $ref: '#/components/schemas/Question' } }
+    CreateQuestionRequest:
+      type: object
+      required: [text, type, answers]
+      properties:
+        text: { type: string, minLength: 1 }
+        type: { type: string, enum: [single, multiple, text] }
+        orderIndex: { type: integer, minimum: 0 }
+        answers: { type: array, items: { $ref: '#/components/schemas/AnswerInput' } }
+    UpdateQuestionRequest:
+      type: object
+      minProperties: 1
+      properties:
+        text: { type: string, minLength: 1 }
+        orderIndex: { type: integer, minimum: 0 }
+        answers: { type: array, items: { $ref: '#/components/schemas/AnswerInput' } }
+    AnswerInput:
+      type: object
+      required: [text]
+      properties:
+        text: { type: string, minLength: 1, maxLength: 500 }
+        correct: { type: boolean }
+    Question:
+      type: object
+      required: [id, text, type, orderIndex, answers]
+      properties:
+        id: { type: integer, format: int64 }
+        text: { type: string }
+        type: { type: string, enum: [single, multiple, text] }
+        orderIndex: { type: integer }
+        answers:
+          type: array
+          items: { $ref: '#/components/schemas/AnswerView' }
+    AnswerView:
+      type: object
+      required: [id, text]
+      properties:
+        id: { type: integer, format: int64 }
+        text: { type: string }
+    PageTest:
+      type: object
+      required: [content, page, size, totalElements, totalPages]
+      properties:
+        content: { type: array, items: { $ref: '#/components/schemas/Test' } }
+        page: { type: integer }
+        size: { type: integer }
+        totalElements: { type: integer }
+        totalPages: { type: integer }
+    ApiError:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: string }
+        message: { type: string }
+        details: { type: array, items: { type: object } }
+  responses:
+    BadRequest: { description: Некорректный запрос или ошибка валидации, content: { application/json: { schema: { $ref: '#/components/schemas/ApiError' } } } }
+    Unauthorized: { description: Требуется действительный JWT, content: { application/json: { schema: { $ref: '#/components/schemas/ApiError' } } } }
+    Forbidden: { description: Недостаточно прав или тест принадлежит другому преподавателю, content: { application/json: { schema: { $ref: '#/components/schemas/ApiError' } } } }
+    NotFound: { description: Тест или вопрос не найден, content: { application/json: { schema: { $ref: '#/components/schemas/ApiError' } } } }
+    Conflict: { description: Операция запрещена состоянием теста, например он уже опубликован, content: { application/json: { schema: { $ref: '#/components/schemas/ApiError' } } } }

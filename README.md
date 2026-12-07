@@ -109,10 +109,9 @@ node app.js
 
 ## Статус проекта
 
-### Backend
+Существующая версия — React/Vite frontend и единый Node.js/Express backend с одной MySQL-базой. В ней уже реализованы основные сценарии онлайн-тестирования.
 
-Backend API реализован, протестирован и задокументирован.
-В настоящий момент ведется разработка frontend части приложения.
+Целевая версия для курсового проекта — четыре Node.js сервиса с отдельными MySQL-базами, внутренним gRPC, Kafka-событием завершения попытки, Redis-кэшем и observability. Авторитетные целевые контракты и владение данными описаны в [`docs/architecture_contract.md`](docs/architecture_contract.md); этапы развития — в [`docs/implementation_roadmap.md`](docs/implementation_roadmap.md). Старое API-описание относится к текущему монолиту.
 
 ---
 

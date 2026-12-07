@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://test-manager.local/schemas/attempt-completed-1.0.json",
+  "title": "AttemptCompletedEvent",
+  "description": "Сообщение Kafka topic attempt.completed, опубликованное после завершения попытки.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "eventId",
+    "eventVersion",
+    "attemptId",
+    "userId",
+    "teacherId",
+    "testId",
+    "score",
+    "maxScore",
+    "completedAt",
+    "items"
+  ],
+  "properties": {
+    "eventId": { "type": "string", "format": "uuid" },
+    "eventVersion": { "type": "integer", "const": 1 },
+    "attemptId": { "type": "integer", "minimum": 1 },
+    "userId": { "type": "integer", "minimum": 1 },
+    "teacherId": { "type": "integer", "minimum": 1 },
+    "testId": { "type": "integer", "minimum": 1 },
+    "score": { "type": "number", "minimum": 0 },
+    "maxScore": { "type": "number", "minimum": 0 },
+    "completedAt": { "type": "string", "format": "date-time" },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["questionId", "awardedScore", "isCorrect"],
+        "properties": {
+          "questionId": { "type": "integer", "minimum": 1 },
+          "awardedScore": { "type": "number", "minimum": 0 },
+          "isCorrect": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

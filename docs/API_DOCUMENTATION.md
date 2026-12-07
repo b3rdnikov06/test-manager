@@ -1,5 +1,7 @@
 # API Documentation
 
+> **Справка по текущему монолиту.** Этот файл описывает API существующего Express-сервера и не является контрактом целевой микросервисной версии. Для проектирования четырёх сервисов используйте `docs/openapi/identity.yaml`, `catalog.yaml`, `assessment.yaml`, `results.yaml` и сводку `docs/architecture_contract.md`. После реализации runtime Swagger/OpenAPI каждого сервиса станет финальным источником API-документации.
+
 ## Auth ( Authentication )
 
 ### POST /auth/register

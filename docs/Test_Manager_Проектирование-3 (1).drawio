@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net" agent="Codex" pages="7">
   <diagram name="1. Диаграмма компонентов" id="components">
-    <mxGraphModel dx="3410" dy="1055" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="3154" dy="887" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -22,7 +22,7 @@
         <mxCell id="BhOJdUYU99Ouye8dLRQT-15" edge="1" parent="1" source="identity" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;" target="db_identity">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="BhOJdUYU99Ouye8dLRQT-16" connectable="0" parent="BhOJdUYU99Ouye8dLRQT-15" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontColor,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;fontSize=12;" value="&lt;span style=&quot;font-size: 13px; font-variant-ligatures: normal; background-color: rgb(255, 255, 255);&quot;&gt;SQL&amp;nbsp;&lt;/span&gt;(TCP)" vertex="1">
+        <mxCell id="BhOJdUYU99Ouye8dLRQT-16" connectable="0" parent="BhOJdUYU99Ouye8dLRQT-15" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontColor,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;fontSize=12;" value="MySQL protocol (TCP)" vertex="1">
           <mxGeometry relative="1" x="-0.0392" y="-5" as="geometry">
             <mxPoint x="-5" y="-1" as="offset" />
           </mxGeometry>
@@ -36,7 +36,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="BhOJdUYU99Ouye8dLRQT-32" connectable="0" parent="BhOJdUYU99Ouye8dLRQT-31" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;gRPC (TCP)&lt;/font&gt;" vertex="1">
+        <mxCell id="BhOJdUYU99Ouye8dLRQT-32" connectable="0" parent="BhOJdUYU99Ouye8dLRQT-31" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="OTLP/gRPC (TCP)" vertex="1">
           <mxGeometry relative="1" x="0.6852" y="3" as="geometry">
             <mxPoint y="3" as="offset" />
           </mxGeometry>
@@ -62,9 +62,9 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="BhOJdUYU99Ouye8dLRQT-37" connectable="0" parent="BhOJdUYU99Ouye8dLRQT-36" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;span style=&quot;font-size: 12px;&quot;&gt;gRPC (TCP)&lt;/span&gt;" vertex="1">
+        <mxCell id="BhOJdUYU99Ouye8dLRQT-37" connectable="0" parent="BhOJdUYU99Ouye8dLRQT-36" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="OTLP/gRPC (TCP)" vertex="1">
           <mxGeometry relative="1" x="-0.3961" y="-3" as="geometry">
-            <mxPoint x="622" y="-513" as="offset" />
+            <mxPoint x="612" y="-93" as="offset" />
           </mxGeometry>
         </mxCell>
         <mxCell id="catalog" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Test Catalog Service&lt;/b&gt;&lt;br&gt;тесты · вопросы · публикация" vertex="1">
@@ -73,7 +73,7 @@
         <mxCell id="BhOJdUYU99Ouye8dLRQT-23" edge="1" parent="1" source="assessment" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;" target="catalog">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="BhOJdUYU99Ouye8dLRQT-24" connectable="0" parent="BhOJdUYU99Ouye8dLRQT-23" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;span style=&quot;font-size: 12px;&quot;&gt;HTTP&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;font-size: 12px;&quot;&gt;(TCP)&lt;/span&gt;" vertex="1">
+        <mxCell id="BhOJdUYU99Ouye8dLRQT-24" connectable="0" parent="BhOJdUYU99Ouye8dLRQT-23" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="gRPC (TCP)" vertex="1">
           <mxGeometry relative="1" x="-0.0207" y="2" as="geometry">
             <mxPoint y="-2" as="offset" />
           </mxGeometry>
@@ -94,9 +94,9 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="BhOJdUYU99Ouye8dLRQT-40" connectable="0" parent="BhOJdUYU99Ouye8dLRQT-38" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;span style=&quot;font-size: 12px;&quot;&gt;gRPC (TCP)&lt;/span&gt;" vertex="1">
+        <mxCell id="BhOJdUYU99Ouye8dLRQT-40" connectable="0" parent="BhOJdUYU99Ouye8dLRQT-38" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="OTLP/gRPC (TCP)" vertex="1">
           <mxGeometry relative="1" x="0.6302" y="-1" as="geometry">
-            <mxPoint as="offset" />
+            <mxPoint x="9" y="206" as="offset" />
           </mxGeometry>
         </mxCell>
         <mxCell id="assessment" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Assessment Service&lt;/b&gt;&lt;br&gt;попытки · ответы · таймер · оценка" vertex="1">
@@ -111,7 +111,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="BhOJdUYU99Ouye8dLRQT-34" connectable="0" parent="BhOJdUYU99Ouye8dLRQT-33" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;span style=&quot;font-size: 12px;&quot;&gt;gRPC (TCP)&lt;/span&gt;" vertex="1">
+        <mxCell id="BhOJdUYU99Ouye8dLRQT-34" connectable="0" parent="BhOJdUYU99Ouye8dLRQT-33" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="OTLP/gRPC (TCP)" vertex="1">
           <mxGeometry relative="1" x="0.6764" y="-2" as="geometry">
             <mxPoint x="41" y="-2" as="offset" />
           </mxGeometry>
@@ -122,13 +122,13 @@
         <mxCell id="db_identity" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" value="MySQL&lt;br&gt;&lt;b&gt;identity_db&lt;/b&gt;" vertex="1">
           <mxGeometry height="80" width="220" x="-1540" y="90" as="geometry" />
         </mxCell>
-        <mxCell id="db_catalog" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" value="MySQL&amp;nbsp;&lt;div&gt;&lt;b&gt;catalog_db&lt;/b&gt;&lt;/div&gt;" vertex="1">
+        <mxCell id="db_catalog" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" value="MySQL&lt;br&gt;&lt;b&gt;catalog_db&lt;/b&gt;" vertex="1">
           <mxGeometry height="80" width="220" x="-1420" y="680" as="geometry" />
         </mxCell>
         <mxCell id="db_assess" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" value="MySQL&lt;br&gt;&lt;b&gt;assessment_db&lt;/b&gt;" vertex="1">
           <mxGeometry height="80" width="220" x="-1040" y="680" as="geometry" />
         </mxCell>
-        <mxCell id="db_analytics" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" value="MySQL&amp;nbsp;&lt;div&gt;&lt;b&gt;analytics_db&lt;/b&gt;&lt;/div&gt;" vertex="1">
+        <mxCell id="db_analytics" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=center;verticalAlign=middle;spacing=8;" value="MySQL&lt;br&gt;&lt;b&gt;analytics_db&lt;/b&gt;" vertex="1">
           <mxGeometry height="80" width="220" x="-1237.5" y="90" as="geometry" />
         </mxCell>
         <mxCell id="BhOJdUYU99Ouye8dLRQT-27" edge="1" parent="1" source="kafka" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;" target="analytics">
@@ -149,7 +149,7 @@
         <mxCell id="cache" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=14;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Redis&lt;/b&gt;&lt;br&gt;кэш опубликованных тестов" vertex="1">
           <mxGeometry height="80" width="260" x="-1730" y="620" as="geometry" />
         </mxCell>
-        <mxCell id="obs" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Observability stack&lt;/b&gt;&lt;br&gt;OpenTelemetry → Prometheus / Grafana&lt;br&gt;логи + метрики + трассировка" vertex="1">
+        <mxCell id="obs" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Observability stack&lt;/b&gt;&lt;br&gt;OpenTelemetry Collector · Prometheus · Tempo · Loki · Grafana&lt;br&gt;OTLP telemetry; metrics, traces and structured logs" vertex="1">
           <mxGeometry height="100" width="290" x="-880" y="130" as="geometry" />
         </mxCell>
         <mxCell id="BhOJdUYU99Ouye8dLRQT-9" edge="1" parent="1" source="client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;exitX=1.003;exitY=0.661;exitDx=0;exitDy=0;exitPerimeter=0;" target="catalog">
@@ -200,7 +200,7 @@
             <mxPoint x="-1128" y="170" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="BhOJdUYU99Ouye8dLRQT-18" connectable="0" parent="BhOJdUYU99Ouye8dLRQT-17" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontColor,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;fontSize=12;" value="&lt;span style=&quot;font-size: 13px; font-variant-ligatures: normal; background-color: rgb(255, 255, 255);&quot;&gt;SQL &lt;/span&gt;(TCP)" vertex="1">
+        <mxCell id="BhOJdUYU99Ouye8dLRQT-18" connectable="0" parent="BhOJdUYU99Ouye8dLRQT-17" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontColor,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;fontSize=12;" value="MySQL protocol (TCP)" vertex="1">
           <mxGeometry relative="1" x="-0.0286" y="-5" as="geometry">
             <mxPoint x="-5" y="-1" as="offset" />
           </mxGeometry>
@@ -211,7 +211,7 @@
             <mxPoint x="-1150" y="600" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="BhOJdUYU99Ouye8dLRQT-20" connectable="0" parent="BhOJdUYU99Ouye8dLRQT-19" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontColor,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;fontSize=12;" value="&lt;span style=&quot;font-size: 13px; font-variant-ligatures: normal; background-color: rgb(255, 255, 255);&quot;&gt;SQL&amp;nbsp;&lt;/span&gt;(TCP)" vertex="1">
+        <mxCell id="BhOJdUYU99Ouye8dLRQT-20" connectable="0" parent="BhOJdUYU99Ouye8dLRQT-19" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontColor,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;fontSize=12;" value="MySQL protocol (TCP)" vertex="1">
           <mxGeometry relative="1" x="-0.0392" y="-5" as="geometry">
             <mxPoint x="5" y="-1" as="offset" />
           </mxGeometry>
@@ -222,16 +222,29 @@
             <mxPoint x="-942.5" y="680" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="BhOJdUYU99Ouye8dLRQT-22" connectable="0" parent="BhOJdUYU99Ouye8dLRQT-21" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontColor,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;fontSize=12;" value="&lt;span style=&quot;font-size: 13px; font-variant-ligatures: normal; background-color: rgb(255, 255, 255);&quot;&gt;SQL&amp;nbsp;&lt;/span&gt;(TCP)" vertex="1">
+        <mxCell id="BhOJdUYU99Ouye8dLRQT-22" connectable="0" parent="BhOJdUYU99Ouye8dLRQT-21" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontColor,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;fontSize=12;" value="MySQL protocol (TCP)" vertex="1">
           <mxGeometry relative="1" x="-0.0392" y="-5" as="geometry">
             <mxPoint x="5" y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mail_provider" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;spacing=6;" value="&lt;b&gt;SMTP email provider&lt;/b&gt;&lt;br&gt;one-time password reset codes" vertex="1">
+          <mxGeometry height="75" width="220" x="-670" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="identity_mail_edge" edge="1" parent="1" source="identity" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" target="mail_provider" value="SMTP over TLS">
+          <mxGeometry relative="1" x="0.5895" as="geometry">
+            <Array as="points">
+              <mxPoint x="-1630" y="310" />
+              <mxPoint x="-1630" y="50" />
+              <mxPoint x="-690" y="50" />
+              <mxPoint x="-690" y="92.5" />
+            </Array>
           </mxGeometry>
         </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
   <diagram name="2. Схемы баз данных" id="databases">
-    <mxGraphModel dx="1610" dy="1055" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="1610" dy="1055" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1020" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -247,47 +260,71 @@
         <mxCell id="dbh3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;align=center;verticalAlign=middle;spacing=8;" value="Results &amp; Analytics · analytics_db" vertex="1">
           <mxGeometry height="42" width="410" x="1350" y="90" as="geometry" />
         </mxCell>
-        <mxCell id="users" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5b7c99;fontSize=12;align=center;verticalAlign=top;spacing=6;" value="&lt;b style=&quot;font-size:14px&quot;&gt;users&lt;/b&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:11px&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id BIGINT&lt;br&gt;first_name VARCHAR(100)&lt;br&gt;last_name VARCHAR(100)&lt;br&gt;&lt;b&gt;UK&lt;/b&gt; email VARCHAR(255)&lt;br&gt;password_hash VARCHAR(255)&lt;br&gt;role VARCHAR(20)&lt;br&gt;token_version INT&lt;br&gt;avatar TEXT NULL&lt;br&gt;created_at TIMESTAMPTZ&lt;/div&gt;" vertex="1">
-          <mxGeometry height="198" width="400" x="35" y="155" as="geometry" />
+        <mxCell id="users" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5b7c99;fontSize=12;align=center;verticalAlign=top;spacing=6;" value="&lt;b&gt;users&lt;/b&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id BIGINT AUTO_INCREMENT&lt;br&gt;first_name VARCHAR(100) NOT NULL&lt;br&gt;last_name VARCHAR(100) NOT NULL&lt;br&gt;&lt;b&gt;UK&lt;/b&gt; email VARCHAR(255) NOT NULL&lt;br&gt;password_hash VARCHAR(255) NOT NULL&lt;br&gt;role VARCHAR(20) NOT NULL&lt;br&gt;avatar VARCHAR(2048) NULL&lt;br&gt;created_at DATETIME(6) NOT NULL UTC&lt;/div&gt;" vertex="1">
+          <mxGeometry height="190" width="400" x="35" y="155" as="geometry" />
         </mxCell>
-        <mxCell id="tests" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5b7c99;fontSize=12;align=center;verticalAlign=top;spacing=6;" value="&lt;b style=&quot;font-size:14px&quot;&gt;tests&lt;/b&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:11px&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id BIGINT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; author_id BIGINT → users (external ID)&lt;br&gt;title VARCHAR(255)&lt;br&gt;description TEXT NULL&lt;br&gt;time_limit SMALLINT&lt;br&gt;attempts_limit SMALLINT&lt;br&gt;is_published BOOLEAN&lt;br&gt;created_at TIMESTAMPTZ&lt;/div&gt;" vertex="1">
-          <mxGeometry height="181" width="400" x="475" y="155" as="geometry" />
+        <mxCell id="tests" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5b7c99;fontSize=12;align=center;verticalAlign=top;spacing=6;" value="&lt;b&gt;tests&lt;/b&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id BIGINT AUTO_INCREMENT&lt;br&gt;author_id BIGINT NOT NULL (Identity ID, external reference; no cross-DB FK)&lt;br&gt;title VARCHAR(255) NOT NULL&lt;br&gt;description TEXT NULL&lt;br&gt;time_limit_minutes SMALLINT NOT NULL CHECK 5..30&lt;br&gt;attempts_limit SMALLINT NOT NULL DEFAULT 1&lt;br&gt;is_published BOOLEAN NOT NULL DEFAULT FALSE&lt;br&gt;created_at DATETIME(6) NOT NULL UTC&lt;/div&gt;" vertex="1">
+          <mxGeometry height="190" width="400" x="475" y="155" as="geometry" />
         </mxCell>
-        <mxCell id="questions" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5b7c99;fontSize=12;align=center;verticalAlign=top;spacing=6;" value="&lt;b style=&quot;font-size:14px&quot;&gt;questions&lt;/b&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:11px&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id BIGINT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; test_id BIGINT → tests.id&lt;br&gt;text TEXT&lt;br&gt;type VARCHAR(16)&lt;br&gt;order_index SMALLINT&lt;br&gt;created_at TIMESTAMPTZ&lt;br&gt;UNIQUE(test_id, order_index)&lt;/div&gt;" vertex="1">
-          <mxGeometry height="164" width="400" x="475" y="360" as="geometry" />
+        <mxCell id="questions" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5b7c99;fontSize=12;align=center;verticalAlign=top;spacing=6;" value="&lt;b&gt;questions&lt;/b&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id BIGINT AUTO_INCREMENT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; test_id BIGINT → tests.id&lt;br&gt;text TEXT NOT NULL&lt;br&gt;type VARCHAR(16) NOT NULL (single/multiple/text)&lt;br&gt;order_index SMALLINT NOT NULL&lt;br&gt;created_at DATETIME(6) NOT NULL UTC&lt;br&gt;&lt;b&gt;UK&lt;/b&gt; (test_id, order_index)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="180" width="400" x="475" y="360" as="geometry" />
         </mxCell>
-        <mxCell id="answers" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5b7c99;fontSize=12;align=center;verticalAlign=top;spacing=6;" value="&lt;b style=&quot;font-size:14px&quot;&gt;answers&lt;/b&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:11px&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id BIGINT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; question_id BIGINT → questions.id&lt;br&gt;text VARCHAR(500)&lt;br&gt;is_correct BOOLEAN&lt;br&gt;UNIQUE(question_id, text)&lt;/div&gt;" vertex="1">
-          <mxGeometry height="130" width="400" x="475" y="540" as="geometry" />
+        <mxCell id="answers" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5b7c99;fontSize=12;align=center;verticalAlign=top;spacing=6;" value="&lt;b&gt;answers&lt;/b&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id BIGINT AUTO_INCREMENT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; question_id BIGINT → questions.id&lt;br&gt;text VARCHAR(500) NOT NULL&lt;br&gt;is_correct BOOLEAN NOT NULL&lt;br&gt;&lt;b&gt;UK&lt;/b&gt; (question_id, text)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="140" width="400" x="475" y="555" as="geometry" />
         </mxCell>
-        <mxCell id="fk1" edge="1" parent="1" source="tests" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;" target="questions" value="1 : 0..*">
+        <mxCell id="attempts" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5b7c99;fontSize=12;align=center;verticalAlign=top;spacing=6;" value="&lt;b&gt;attempts&lt;/b&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id BIGINT AUTO_INCREMENT&lt;br&gt;user_id BIGINT NOT NULL (Identity ID; external)&lt;br&gt;test_id BIGINT NOT NULL (Catalog ID; external)&lt;br&gt;attempt_number SMALLINT NOT NULL&lt;br&gt;started_at DATETIME(6) NOT NULL UTC&lt;br&gt;deadline_at DATETIME(6) NOT NULL UTC&lt;br&gt;finished_at DATETIME(6) NULL UTC&lt;br&gt;status VARCHAR(16) NOT NULL&lt;br&gt;&lt;b&gt;UK&lt;/b&gt; (user_id, test_id, attempt_number)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="190" width="400" x="915" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="responses" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5b7c99;fontSize=12;align=center;verticalAlign=top;spacing=6;" value="&lt;b&gt;responses&lt;/b&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id BIGINT AUTO_INCREMENT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; attempt_id BIGINT → attempts.id&lt;br&gt;question_id BIGINT NOT NULL (Catalog ID; external)&lt;br&gt;text_answer TEXT NULL&lt;br&gt;&lt;b&gt;UK&lt;/b&gt; (attempt_id, question_id)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="140" width="400" x="915" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="results" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5b7c99;fontSize=12;align=center;verticalAlign=top;spacing=6;" value="&lt;b&gt;results&lt;/b&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id BIGINT AUTO_INCREMENT&lt;br&gt;&lt;b&gt;UK&lt;/b&gt; attempt_id BIGINT NOT NULL (Assessment ID; external)&lt;br&gt;user_id BIGINT NOT NULL (Identity ID; external)&lt;br&gt;teacher_id BIGINT NOT NULL (Identity ID; external)&lt;br&gt;test_id BIGINT NOT NULL (Catalog ID; external)&lt;br&gt;score DECIMAL(8,2) NOT NULL&lt;br&gt;max_score DECIMAL(8,2) NOT NULL&lt;br&gt;percentage DECIMAL(5,2) NOT NULL&lt;br&gt;completed_at DATETIME(6) NOT NULL UTC&lt;/div&gt;" vertex="1">
+          <mxGeometry height="190" width="400" x="1355" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="result_items" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5b7c99;fontSize=12;align=center;verticalAlign=top;spacing=6;" value="&lt;b&gt;result_items&lt;/b&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id BIGINT AUTO_INCREMENT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; result_id BIGINT → results.id&lt;br&gt;question_id BIGINT NOT NULL (Catalog ID; external)&lt;br&gt;awarded_score DECIMAL(8,2) NOT NULL&lt;br&gt;is_correct BOOLEAN NOT NULL&lt;br&gt;&lt;b&gt;UK&lt;/b&gt; (result_id, question_id)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="145" width="400" x="1355" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="refresh_tokens" value="&lt;b&gt;refresh_tokens&lt;/b&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id BINARY(16)&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; user_id BIGINT → users.id&lt;br&gt;&lt;b&gt;UK&lt;/b&gt; token_hash CHAR(64)&lt;br&gt;expires_at DATETIME(6) NOT NULL UTC&lt;br&gt;revoked_at DATETIME(6) NULL UTC&lt;br&gt;created_at DATETIME(6) NOT NULL UTC&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5b7c99;fontSize=12;align=center;verticalAlign=top;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="35" y="360" width="400" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="password_reset_tokens" value="&lt;b&gt;password_reset_tokens&lt;/b&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id BINARY(16)&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; user_id BIGINT → users.id&lt;br&gt;&lt;b&gt;UK&lt;/b&gt; token_hash CHAR(64)&lt;br&gt;expires_at DATETIME(6) NOT NULL UTC&lt;br&gt;used_at DATETIME(6) NULL UTC&lt;br&gt;created_at DATETIME(6) NOT NULL UTC&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5b7c99;fontSize=12;align=center;verticalAlign=top;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="35" y="510" width="400" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="response_selections" value="&lt;b&gt;response_selections&lt;/b&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id BIGINT AUTO_INCREMENT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; response_id BIGINT → responses.id&lt;br&gt;answer_id BIGINT NOT NULL (Catalog ID; external)&lt;br&gt;&lt;b&gt;UK&lt;/b&gt; (response_id, answer_id)&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5b7c99;fontSize=12;align=center;verticalAlign=top;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="915" y="530" width="400" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="outbox_events" value="&lt;b&gt;outbox_events&lt;/b&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;&lt;b&gt;PK&lt;/b&gt; event_id BINARY(16)&lt;br&gt;event_type VARCHAR(100) NOT NULL&lt;br&gt;payload JSON NOT NULL&lt;br&gt;created_at DATETIME(6) NOT NULL UTC&lt;br&gt;published_at DATETIME(6) NULL UTC&lt;br&gt;attempts INT NOT NULL DEFAULT 0&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5b7c99;fontSize=12;align=center;verticalAlign=top;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="915" y="675" width="400" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="processed_events" value="&lt;b&gt;processed_events&lt;/b&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;&lt;b&gt;PK&lt;/b&gt; event_id BINARY(16)&lt;br&gt;event_version SMALLINT NOT NULL&lt;br&gt;processed_at DATETIME(6) NOT NULL UTC&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5b7c99;fontSize=12;align=center;verticalAlign=top;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1355" y="540" width="400" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="db_rel_1" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="users" target="refresh_tokens">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="fk2" edge="1" parent="1" source="questions" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;" target="answers" value="1 : 0..*">
+        <mxCell id="db_rel_2" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="users" target="password_reset_tokens">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="attempts" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5b7c99;fontSize=12;align=center;verticalAlign=top;spacing=6;" value="&lt;b style=&quot;font-size:14px&quot;&gt;attempts&lt;/b&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:11px&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id BIGINT&lt;br&gt;user_id BIGINT (external identity ID)&lt;br&gt;test_id BIGINT (external catalog ID)&lt;br&gt;started_at TIMESTAMPTZ&lt;br&gt;deadline_at TIMESTAMPTZ&lt;br&gt;finished_at TIMESTAMPTZ NULL&lt;br&gt;status VARCHAR(16)&lt;br&gt;UNIQUE(user_id, test_id)&lt;/div&gt;" vertex="1">
-          <mxGeometry height="181" width="400" x="915" y="155" as="geometry" />
-        </mxCell>
-        <mxCell id="responses" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5b7c99;fontSize=12;align=center;verticalAlign=top;spacing=6;" value="&lt;b style=&quot;font-size:14px&quot;&gt;responses&lt;/b&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:11px&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id BIGINT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; attempt_id BIGINT → attempts.id&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; question_id BIGINT (catalog ID)&lt;br&gt;answer_id BIGINT NULL (catalog ID)&lt;br&gt;text_answer TEXT NULL&lt;br&gt;UNIQUE(attempt_id, question_id, answer_id)&lt;/div&gt;" vertex="1">
-          <mxGeometry height="147" width="400" x="915" y="390" as="geometry" />
-        </mxCell>
-        <mxCell id="fk3" edge="1" parent="1" source="attempts" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;" target="responses" value="1 : 0..*">
+        <mxCell id="db_rel_3" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="tests" target="questions">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="results" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5b7c99;fontSize=12;align=center;verticalAlign=top;spacing=6;" value="&lt;b style=&quot;font-size:14px&quot;&gt;results&lt;/b&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:11px&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id BIGINT&lt;br&gt;attempt_id BIGINT (external assessment ID, UNIQUE)&lt;br&gt;user_id BIGINT (external identity ID)&lt;br&gt;test_id BIGINT (external catalog ID)&lt;br&gt;score NUMERIC(8,2)&lt;br&gt;max_score NUMERIC(8,2)&lt;br&gt;percentage NUMERIC(5,2)&lt;br&gt;completed_at TIMESTAMPTZ&lt;/div&gt;" vertex="1">
-          <mxGeometry height="181" width="400" x="1355" y="155" as="geometry" />
+        <mxCell id="db_rel_4" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="questions" target="answers">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="result_items" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5b7c99;fontSize=12;align=center;verticalAlign=top;spacing=6;" value="&lt;b style=&quot;font-size:14px&quot;&gt;result_items&lt;/b&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:11px&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id BIGINT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; result_id BIGINT → results.id&lt;br&gt;question_id BIGINT (catalog ID)&lt;br&gt;awarded_score NUMERIC(8,2)&lt;br&gt;is_correct BOOLEAN&lt;br&gt;UNIQUE(result_id, question_id)&lt;/div&gt;" vertex="1">
-          <mxGeometry height="147" width="400" x="1355" y="385" as="geometry" />
+        <mxCell id="db_rel_5" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="attempts" target="responses">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="fk4" edge="1" parent="1" source="results" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;" target="result_items" value="1 : 0..*">
+        <mxCell id="db_rel_6" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="responses" target="response_selections">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="db_rel_7" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="results" target="result_items">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
   <diagram name="3. Классы — Identity Service" id="identity_classes">
-    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1800" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="3154" dy="887" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -299,8 +336,8 @@
             <mxPoint y="-1" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="id_auth_controller" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;AuthController&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#52606d&quot;&gt;«REST Controller»&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;+ register(request: RegisterRequest): UserResponse&lt;br&gt;+ login(request: LoginRequest): TokenResponse&lt;br&gt;+ logout(principal: UserPrincipal): void&lt;/div&gt;" vertex="1">
-          <mxGeometry height="175" width="365" x="-1752.5" y="448" as="geometry" />
+        <mxCell id="id_auth_controller" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;AuthController&lt;/b&gt;&lt;br&gt;«Express router»&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ register(request): UserProfile&lt;br&gt;+ login(request): TokenPair&lt;br&gt;+ refresh(refreshToken): TokenPair&lt;br&gt;+ logout(userId, refreshToken): void&lt;br&gt;+ requestPasswordReset(email): void&lt;br&gt;+ confirmPasswordReset(token, newPassword): void&lt;/div&gt;" vertex="1">
+          <mxGeometry height="215" width="365" x="-1752.5" y="448" as="geometry" />
         </mxCell>
         <mxCell id="6iNEdQRhhDxad7e307xp-5" edge="1" parent="1" source="id_auth_service" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.25;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;" target="id_repo">
           <mxGeometry relative="1" x="0.2247" as="geometry" />
@@ -334,8 +371,8 @@
             <mxPoint x="112" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="id_auth_service" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;AuthService&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;- passwordEncoder: PasswordEncoder&lt;br&gt;- tokenProvider: JwtTokenProvider&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;- userRepository: UserRepository&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;+ register(request): User&lt;br&gt;+ authenticate(email, password): TokenResponse&lt;br&gt;+ logout(userId): void&lt;/div&gt;" vertex="1">
-          <mxGeometry height="205" width="365" x="-1292.5" y="433" as="geometry" />
+        <mxCell id="id_auth_service" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;AuthService&lt;/b&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;- userRepository: UserRepository&lt;br&gt;- passwordHasher: PasswordHasher&lt;br&gt;- tokenProvider: JwtTokenProvider&lt;br&gt;- refreshTokenRepository: RefreshTokenRepository&lt;br&gt;- resetTokenRepository: PasswordResetTokenRepository&lt;br&gt;- mailSender: MailSender&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ register(request): User&lt;br&gt;+ authenticate(email, password): TokenPair&lt;br&gt;+ refresh(refreshToken): TokenPair&lt;br&gt;+ logout(userId, refreshToken): void&lt;br&gt;+ requestPasswordReset(email): void&lt;br&gt;+ resetPassword(token, newPassword): void&lt;/div&gt;" vertex="1">
+          <mxGeometry height="240" width="365" x="-1292.5" y="433" as="geometry" />
         </mxCell>
         <mxCell id="xP96-elQVJxEw6hF-3pO-6" edge="1" parent="1" source="id_jwt_filter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.25;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;" target="id_token_provider">
           <mxGeometry relative="1" x="-0.1626" as="geometry">
@@ -349,35 +386,23 @@
             <mxPoint x="-10" y="1" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="xP96-elQVJxEw6hF-3pO-11" edge="1" parent="1" source="id_jwt_filter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="id_repo">
-          <mxGeometry relative="1" x="0.3127" as="geometry">
-            <Array as="points" />
-            <mxPoint x="-732.5000000000005" y="503" as="sourcePoint" />
-            <mxPoint x="-572.5" y="588" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="xP96-elQVJxEw6hF-3pO-12" connectable="0" parent="xP96-elQVJxEw6hF-3pO-11" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontColor,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;fontSize=12;" value="&lt;font style=&quot;font-size: 13px;&quot;&gt;checks token version&lt;/font&gt;" vertex="1">
-          <mxGeometry relative="1" x="0.6471" y="-6" as="geometry">
-            <mxPoint x="6" y="-25" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="id_jwt_filter" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;JwtAuthenticationFilter&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#52606d&quot;&gt;«Spring Security Filter»&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;- tokenProvider: JwtTokenProvider&lt;br&gt;- userRepository: UserRepository&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;+ authenticate(bearerToken): UserPrincipal&lt;br&gt;+ checkTokenVersion(userId, version): boolean&lt;/div&gt;" vertex="1">
+        <mxCell id="id_jwt_filter" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;JwtAuthenticationMiddleware&lt;/b&gt;&lt;br&gt;«Express middleware»&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;- tokenProvider: JwtTokenProvider&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ authenticate(bearerToken): UserPrincipal&lt;br&gt;+ requireRole(role): Middleware&lt;/div&gt;" vertex="1">
           <mxGeometry height="175" width="360" x="-802.5" y="290" as="geometry" />
         </mxCell>
-        <mxCell id="id_token_provider" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;JwtTokenProvider&lt;/b&gt;&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;- signingKey: SecretKey&lt;br&gt;- validity: Duration&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;+ createToken(user): String&lt;br&gt;+ parseAndValidate(token): UserPrincipal&lt;/div&gt;" vertex="1">
+        <mxCell id="id_token_provider" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;JwtTokenProvider&lt;/b&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;- signingKey: private key from secret store&lt;br&gt;- verificationKey: configured public key&lt;br&gt;- accessTokenTtl: Duration&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ createAccessToken(user): String&lt;br&gt;+ verify(token): UserPrincipal&lt;/div&gt;" vertex="1">
           <mxGeometry height="165" width="360" x="-1212.5" y="218" as="geometry" />
         </mxCell>
-        <mxCell id="id_password_encoder" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;PasswordEncoder&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#52606d&quot;&gt;«interface»&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;«Spring Security BCrypt»&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;+ encode(rawPassword): String&lt;br&gt;+ matches(rawPassword, encoded): boolean&lt;/div&gt;" vertex="1">
+        <mxCell id="id_password_encoder" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;PasswordHasher&lt;/b&gt;&lt;br&gt;«bcrypt»&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ hash(rawPassword): String&lt;br&gt;+ verify(rawPassword, passwordHash): boolean&lt;/div&gt;" vertex="1">
           <mxGeometry height="135" width="360" x="-1722.5" y="218" as="geometry" />
         </mxCell>
-        <mxCell id="id_user" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;User&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size: 11px; color: rgb(82, 96, 109);&quot;&gt;«entity»&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;- id: Long&lt;br&gt;- firstName: String&lt;br&gt;- lastName: String&lt;br&gt;- email: String&lt;br&gt;- passwordHash: String&lt;br&gt;- role: UserRole {student, teacher}&lt;br&gt;- tokenVersion: Integer&lt;br&gt;- avatar: String&lt;br&gt;- createdAt: Instant&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;+ changePassword(hash): void&lt;br&gt;+ updateProfile(firstName, lastName, avatar): void&lt;/div&gt;" vertex="1">
-          <mxGeometry height="250" width="312.5" x="-778.75" y="730" as="geometry" />
+        <mxCell id="id_user" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;User&lt;/b&gt;&lt;br&gt;«entity»&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;- id: Long&lt;br&gt;- firstName: String&lt;br&gt;- lastName: String&lt;br&gt;- email: String&lt;br&gt;- passwordHash: String&lt;br&gt;- role: UserRole&lt;br&gt;- avatar: String?&lt;br&gt;- createdAt: Instant&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ changePassword(hash): void&lt;br&gt;+ updateProfile(firstName, lastName, avatar): void&lt;/div&gt;" vertex="1">
+          <mxGeometry height="250" width="312.5" x="-840" y="810" as="geometry" />
         </mxCell>
         <mxCell id="xP96-elQVJxEw6hF-3pO-4" edge="1" parent="1" source="id_repo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;" target="id_user" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;loads/saves&lt;/font&gt;">
           <mxGeometry relative="1" x="0.0799" as="geometry" />
         </mxCell>
-        <mxCell id="id_repo" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;UserRepository&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size: 11px; color: rgb(82, 96, 109);&quot;&gt;«repository»&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;«Spring Data JPA; MySQL identity_db»&amp;nbsp;&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;+ findByEmail(email): Optional&amp;lt;User&amp;gt;&lt;br&gt;+ findById(id): Optional&amp;lt;User&amp;gt;&lt;br&gt;+ findByRole(role): List&amp;lt;User&amp;gt;&lt;br&gt;+ save(user): User&lt;/div&gt;" vertex="1">
-          <mxGeometry height="180" width="400" x="-822.5" y="510" as="geometry" />
+        <mxCell id="id_repo" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;Repositories&lt;/b&gt;&lt;br&gt;«MySQL adapters; mysql2/promise»&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;&lt;b&gt;UserRepository&lt;/b&gt;: findByEmail, findById, findByRole, save&lt;br&gt;&lt;b&gt;RefreshTokenRepository&lt;/b&gt;: save, findActive, revoke&lt;br&gt;&lt;b&gt;PasswordResetTokenRepository&lt;/b&gt;: save, consume&lt;/div&gt;" vertex="1">
+          <mxGeometry height="210" width="400" x="-822.5" y="550" as="geometry" />
         </mxCell>
         <mxCell id="6iNEdQRhhDxad7e307xp-3" edge="1" parent="1" source="id_user_controller" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;" target="id_user_service">
           <mxGeometry relative="1" as="geometry" />
@@ -387,7 +412,7 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="id_user_controller" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;UserController&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size: 11px; color: rgb(82, 96, 109);&quot;&gt;«REST Controller»&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;+ listStudents(): List&amp;lt;User&amp;gt;&lt;br&gt;+ updateProfile(request: ProfileRequest): UserResponse&lt;br&gt;+ changePassword(request: PasswordChangeRequest): void&lt;br&gt;+ resetPassword(request: PasswordResetRequest): void&lt;/div&gt;" vertex="1">
+        <mxCell id="id_user_controller" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;UserController&lt;/b&gt;&lt;br&gt;«Express router»&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ getMe(userId): UserProfile&lt;br&gt;+ listStudents(): List&amp;lt;UserProfile&amp;gt;&lt;br&gt;+ updateProfile(userId, request): UserProfile&lt;br&gt;+ changePassword(userId, request): void&lt;/div&gt;" vertex="1">
           <mxGeometry height="205" width="380" x="-1760" y="678" as="geometry" />
         </mxCell>
         <mxCell id="xP96-elQVJxEw6hF-3pO-2" edge="1" parent="1" source="id_user_service" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.75;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;" target="id_repo">
@@ -398,16 +423,14 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="id_user_service" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;UserService&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;- passwordEncoder: PasswordEncoder&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;- userRepository: UserRepository&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;+ listStudents(): List&amp;lt;User&amp;gt;&lt;br&gt;+ updateProfile(userId, request): User&lt;br&gt;+ changePassword(userId, request): void&lt;br&gt;+ resetPassword(email, newPassword): void&lt;/div&gt;" vertex="1">
+        <mxCell id="id_user_service" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;UserService&lt;/b&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;- userRepository: UserRepository&lt;br&gt;- passwordHasher: PasswordHasher&lt;br&gt;- refreshTokenRepository: RefreshTokenRepository&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ getMe(userId): User&lt;br&gt;+ listStudents(): List&amp;lt;User&amp;gt;&lt;br&gt;+ updateProfile(userId, request): User&lt;br&gt;+ changePassword(userId, request): void&lt;/div&gt;" vertex="1">
           <mxGeometry height="205" width="380" x="-1300" y="678" as="geometry" />
         </mxCell>
         <mxCell id="xP96-elQVJxEw6hF-3pO-17" edge="1" parent="1" source="id_user_service" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;" target="id_user">
           <mxGeometry relative="1" x="0.2776" as="geometry">
             <Array as="points">
               <mxPoint x="-1020" y="883" />
-              <mxPoint x="-1020" y="910" />
-              <mxPoint x="-870" y="910" />
-              <mxPoint x="-870" y="855" />
+              <mxPoint x="-1020" y="925" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -416,19 +439,30 @@
             <mxPoint y="-9" as="offset" />
           </mxGeometry>
         </mxCell>
+        <mxCell id="id_mail_sender" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;MailSender&lt;/b&gt;&lt;br&gt;«SMTP adapter»&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ sendPasswordResetCode(email, code): void&lt;/div&gt;" vertex="1">
+          <mxGeometry height="115" width="300" x="-395" y="475" as="geometry" />
+        </mxCell>
+        <mxCell id="id_auth_mail_edge" edge="1" parent="1" source="id_auth_service" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" target="id_mail_sender" value="sends one-time reset code">
+          <mxGeometry relative="1" x="-0.0347" as="geometry">
+            <Array as="points">
+              <mxPoint x="-660" y="510" />
+              <mxPoint x="-660" y="510" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
   <diagram name="4. Классы — Test Catalog Service" id="catalog_classes">
-    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1800" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="3410" dy="2155" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="cat_test_controller" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;TestController&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size: 11px; color: rgb(82, 96, 109);&quot;&gt;«REST Controller»&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;+ listPublished(page): Page&lt;br&gt;+ listTeacherTests(): List&lt;br&gt;+ getFull(testId): TestDetails&lt;br&gt;+ create(request: CreateTestRequest): TestResponse&lt;br&gt;+ publish(testId): TestResponse&lt;br&gt;+ update(testId, request): TestResponse&lt;br&gt;+ delete(testId): void&lt;/div&gt;" vertex="1">
-          <mxGeometry height="187" width="380" x="-1580" y="253" as="geometry" />
+        <mxCell id="cat_test_controller" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;TestController&lt;/b&gt;&lt;br&gt;«Express router»&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ listPublished(page, size): Page&amp;lt;TestSummary&amp;gt;&lt;br&gt;+ listTeacherTests(authorId): List&amp;lt;TestSummary&amp;gt;&lt;br&gt;+ getFull(testId, user): TestDetails&lt;br&gt;+ create(authorId, request): TestResponse&lt;br&gt;+ publish(testId, authorId): TestResponse&lt;br&gt;+ update(testId, authorId, request): TestResponse&lt;br&gt;+ delete(testId, authorId): void&lt;/div&gt;" vertex="1">
+          <mxGeometry height="235" width="380" x="-1580" y="253" as="geometry" />
         </mxCell>
-        <mxCell id="cat_question_controller" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;QuestionController&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size: 11px; color: rgb(82, 96, 109);&quot;&gt;«REST Controller»&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;+ addQuestion(testId, request: QuestionRequest): QuestionResponse&lt;br&gt;+ updateQuestion(questionId, request): QuestionResponse&lt;br&gt;+ addAnswer(questionId, request): AnswerResponse&lt;br&gt;+ deleteQuestion(questionId): void&lt;br&gt;+ deleteAnswer(answerId): void&lt;/div&gt;" vertex="1">
-          <mxGeometry height="157" width="425" x="-1610" y="690" as="geometry" />
+        <mxCell id="cat_question_controller" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;QuestionController&lt;/b&gt;&lt;br&gt;«Express router»&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ addQuestion(testId, request): QuestionResponse&lt;br&gt;+ updateQuestion(questionId, request): QuestionResponse&lt;br&gt;+ addAnswer(questionId, request): AnswerResponse&lt;br&gt;+ updateAnswer(answerId, request): AnswerResponse&lt;br&gt;+ deleteQuestion(questionId): void&lt;br&gt;+ deleteAnswer(answerId): void&lt;/div&gt;" vertex="1">
+          <mxGeometry height="210" width="425" x="-1610" y="690" as="geometry" />
         </mxCell>
         <mxCell id="nPrj_RUil0sby2nCLi_--3" edge="1" parent="1" source="cat_test_service" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;dashed=1;dashPattern=8 8;" target="cat_cache">
           <mxGeometry relative="1" x="0.1819" as="geometry">
@@ -443,7 +477,7 @@
             <mxPoint y="6" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="MLmwkmLb2E8RkYziNKJt-1" edge="1" parent="1" source="cat_test_service" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;startArrow=classic;startFill=1;endArrow=none;endFill=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="cat_grpc">
+        <mxCell id="MLmwkmLb2E8RkYziNKJt-1" edge="1" parent="1" source="cat_grpc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;startArrow=classic;startFill=1;endArrow=none;endFill=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="cat_test_service" value="delegates requests to">
           <mxGeometry relative="1" x="-0.1584" as="geometry">
             <Array as="points">
               <mxPoint x="-945" y="205" />
@@ -460,28 +494,28 @@
         <mxCell id="OwuNRg7Ae5Lk1paqaDAE-1" edge="1" parent="1" source="cat_test_service" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;" target="cat_persistence" value="&lt;span style=&quot;font-size: 12px; background-color: rgb(255, 255, 255);&quot;&gt;uses repository&lt;/span&gt;">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="cat_test_service" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;TestService&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;- cache: PublishedTestCache&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;- testRepository: TestRepository&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;+ create(authorId, request): Test&lt;br&gt;+ publish(testId, authorId): Test&lt;br&gt;+ validateForPublish(test): void&lt;br&gt;+ listPublished(page): Page&lt;br&gt;+ update(testId, request): void&lt;br&gt;+ delete(testId): void&lt;/div&gt;" vertex="1">
-          <mxGeometry height="210" width="380" x="-1135" y="263" as="geometry" />
+        <mxCell id="cat_test_service" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;TestService&lt;/b&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;- testRepository: TestRepository&lt;br&gt;- cache: PublishedTestCache&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ create(authorId, request): Test&lt;br&gt;+ publish(testId, authorId): Test&lt;br&gt;+ validateForPublish(test): void&lt;br&gt;+ listPublished(page, size): Page&amp;lt;TestSummary&amp;gt;&lt;br&gt;+ listTeacherTests(authorId): List&amp;lt;Test&amp;gt;&lt;br&gt;+ getFull(testId, requester): TestDetails&lt;br&gt;+ update(testId, authorId, request): Test&lt;br&gt;+ delete(testId, authorId): void&lt;/div&gt;" vertex="1">
+          <mxGeometry height="275" width="380" x="-1135" y="263" as="geometry" />
         </mxCell>
-        <mxCell id="cat_question_service" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;QuestionService&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;- answerRepository: AnswerRepository&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;- questionRepository: QuestionRepository&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;+ addQuestion(testId, request): Question&lt;br&gt;+ addAnswer(questionId, request): Answer&lt;br&gt;+ updateQuestion(questionId, text): Question&lt;br&gt;+ validateQuestionStructure(question): void&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;&lt;div&gt;+ deleteQuestion(questionId): void&lt;/div&gt;&lt;div&gt;+ deleteAnswer(answerId): void&lt;/div&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="215" width="390" x="-1140" y="803" as="geometry" />
+        <mxCell id="cat_question_service" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;QuestionService&lt;/b&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;- questionRepository: QuestionRepository&lt;br&gt;- answerRepository: AnswerRepository&lt;br&gt;- testRepository: TestRepository&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ addQuestion(testId, request): Question&lt;br&gt;+ updateQuestion(questionId, request): Question&lt;br&gt;+ addAnswer(questionId, request): Answer&lt;br&gt;+ updateAnswer(answerId, request): Answer&lt;br&gt;+ deleteQuestion(questionId): void&lt;br&gt;+ deleteAnswer(answerId): void&lt;br&gt;+ validateQuestionStructure(question): void&lt;/div&gt;" vertex="1">
+          <mxGeometry height="265" width="390" x="-1140" y="803" as="geometry" />
         </mxCell>
-        <mxCell id="cat_grpc" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;TestCatalogGrpcEndpoint&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#52606d&quot;&gt;«gRPC endpoint»&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;- testService: TestService&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;+ getPublishedTest(testId): TestSnapshot&lt;br&gt;+ getGradingKey(testId): TestSnapshot&lt;/div&gt;" vertex="1">
-          <mxGeometry height="145" width="380" x="-1135" y="60" as="geometry" />
+        <mxCell id="cat_grpc" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;TestCatalogGrpcEndpoint&lt;/b&gt;&lt;br&gt;«@grpc/grpc-js server»&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;- testService: TestService&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ getPublishedTest(testId): PublishedTestSnapshot&lt;br&gt;+ getGradingSnapshot(testId): GradingSnapshot&lt;br&gt;internal service-to-service only&lt;/div&gt;" vertex="1">
+          <mxGeometry height="185" width="380" x="-1135" as="geometry" />
         </mxCell>
-        <mxCell id="cat_test" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;Test&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#52606d&quot;&gt;«entity»&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;- id: Long&lt;br&gt;- authorId: Long (Identity ID)&lt;br&gt;- title: String&lt;br&gt;- description: String&lt;br&gt;- timeLimitMinutes: Integer&lt;br&gt;- attemptsLimit: Integer&lt;br&gt;- published: Boolean&lt;br&gt;- questions: List&lt;Question&gt;&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;+ publish(): void&lt;br&gt;+ validateForPublish(): ValidationResult&lt;/div&gt;" vertex="1">
+        <mxCell id="cat_test" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;Test&lt;/b&gt;&lt;br&gt;«entity»&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;- id: Long&lt;br&gt;- authorId: Long (external Identity ID)&lt;br&gt;- title: String&lt;br&gt;- description: String?&lt;br&gt;- timeLimitMinutes: Integer&lt;br&gt;- attemptsLimit: Integer&lt;br&gt;- published: Boolean&lt;br&gt;- questions: List&amp;lt;Question&amp;gt;&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ publish(): void&lt;br&gt;+ validateForPublish(): ValidationResult&lt;/div&gt;" vertex="1">
           <mxGeometry height="230" width="280" x="-660" y="473" as="geometry" />
         </mxCell>
-        <mxCell id="cat_question" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;Question&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#52606d&quot;&gt;«entity»&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;- id: Long&lt;br&gt;- testId: Long&lt;br&gt;- text: String&lt;br&gt;- type: QuestionType&lt;br&gt;- orderIndex: Integer&lt;br&gt;- answers: List&lt;Answer&gt;&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;+ validateAnswers(): void&lt;/div&gt;" vertex="1">
+        <mxCell id="cat_question" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;Question&lt;/b&gt;&lt;br&gt;«entity»&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;- id: Long&lt;br&gt;- testId: Long&lt;br&gt;- text: String&lt;br&gt;- type: QuestionType&lt;br&gt;- orderIndex: Integer&lt;br&gt;- answers: List&amp;lt;Answer&amp;gt;&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ validateAnswers(): void&lt;/div&gt;" vertex="1">
           <mxGeometry height="200" width="240" x="-680" y="810.5" as="geometry" />
         </mxCell>
-        <mxCell id="cat_answer" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;Answer&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#52606d&quot;&gt;«entity»&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;- id: Long&lt;br&gt;- questionId: Long&lt;br&gt;- text: String&lt;br&gt;- correct: Boolean&lt;/div&gt;" vertex="1">
+        <mxCell id="cat_answer" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;Answer&lt;/b&gt;&lt;br&gt;«entity»&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;- id: Long&lt;br&gt;- questionId: Long&lt;br&gt;- text: String&lt;br&gt;- correct: Boolean&lt;/div&gt;" vertex="1">
           <mxGeometry height="145" width="160" x="-370" y="838" as="geometry" />
         </mxCell>
-        <mxCell id="cat_persistence" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;Repositories&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#52606d&quot;&gt;«repository»&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;TestRepository · QuestionRepository · AnswerRepository&lt;br&gt;Spring Data JPA → MySQL catalog_db&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;findById · findByTestId · save · delete&lt;/div&gt;" vertex="1">
-          <mxGeometry height="180" width="390" x="-1140" y="548" as="geometry" />
+        <mxCell id="cat_persistence" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;Repositories&lt;/b&gt;&lt;br&gt;«MySQL adapters; mysql2/promise»&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;&lt;b&gt;TestRepository&lt;/b&gt;: findById, findByAuthorId, findPublished, save, delete&lt;br&gt;&lt;b&gt;QuestionRepository&lt;/b&gt;: findById, findByTestId, save, delete&lt;br&gt;&lt;b&gt;AnswerRepository&lt;/b&gt;: findById, findByQuestionId, save, delete&lt;/div&gt;" vertex="1">
+          <mxGeometry height="205" width="390" x="-1140" y="548" as="geometry" />
         </mxCell>
-        <mxCell id="cat_cache" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;PublishedTestCache / RedisAdapter&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#52606d&quot;&gt;«cache adapter»&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;- RedisTemplate&lt;String, TestSnapshot&gt;&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;+ get(testId): Optional&lt;TestSnapshot&gt;&lt;br&gt;+ put(testId, snapshot): void&lt;br&gt;+ evict(testId): void&lt;/div&gt;" vertex="1">
+        <mxCell id="cat_cache" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;PublishedTestCache / RedisAdapter&lt;/b&gt;&lt;br&gt;«ioredis cache adapter»&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ get(testId): Optional&amp;lt;PublishedTestSnapshot&amp;gt;&lt;br&gt;+ put(testId, snapshot, ttl): void&lt;br&gt;+ evict(testId): void&lt;/div&gt;" vertex="1">
           <mxGeometry height="175" width="325" x="-630" y="150" as="geometry" />
         </mxCell>
         <mxCell id="cate1" edge="1" parent="1" source="cat_test_controller" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;strokeWidth=1.25;fontSize=11;labelBackgroundColor=#ffffff;" target="cat_test_service" value="uses">
@@ -503,7 +537,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="cate4" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;strokeWidth=1.25;fontSize=11;labelBackgroundColor=#ffffff;" target="cat_question" value="manages">
+        <mxCell id="cate4" edge="1" parent="1" source="cat_question_service" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;strokeWidth=1.25;fontSize=11;labelBackgroundColor=#ffffff;" target="cat_question" value="manages">
           <mxGeometry relative="1" x="-0.0156" y="-1" as="geometry">
             <mxPoint as="offset" />
             <Array as="points">
@@ -516,7 +550,7 @@
         <mxCell id="cate5" edge="1" parent="1" source="cat_question" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;strokeWidth=1.25;fontSize=11;labelBackgroundColor=#ffffff;" target="cat_answer" value="1 : 0..*">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="cate6" edge="1" parent="1" source="cat_test" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;strokeWidth=1.25;fontSize=11;labelBackgroundColor=#ffffff;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cat_question" value="1 : 1..*">
+        <mxCell id="cate6" edge="1" parent="1" source="cat_test" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;strokeWidth=1.25;fontSize=11;labelBackgroundColor=#ffffff;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cat_question" value="1 : 0..*">
           <mxGeometry relative="1" x="-0.3354" as="geometry" />
         </mxCell>
         <mxCell id="cate8" edge="1" parent="1" source="cat_question_service" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;strokeWidth=1.25;fontSize=12;labelBackgroundColor=#ffffff;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="cat_persistence" value="uses repository">
@@ -528,36 +562,36 @@
     </mxGraphModel>
   </diagram>
   <diagram name="5. Классы — Assessment Service" id="assessment_classes">
-    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1800" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="3357" dy="1020" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="ass_controller" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;AttemptController&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#52606d&quot;&gt;«REST Controller»&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;+ start(request): AttemptResponse&lt;br&gt;+ getAttempt(attemptId): AttemptDetails&lt;br&gt;+ saveAnswer(attemptId, questionId, request): void&lt;br&gt;+ submit(attemptId): CompletionResponse&lt;/div&gt;" vertex="1">
+        <mxCell id="ass_controller" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;AttemptController&lt;/b&gt;&lt;br&gt;«Express router»&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ start(userId, testId): AttemptDetails&lt;br&gt;+ getAttempt(userId, attemptId): AttemptDetails&lt;br&gt;+ saveResponse(userId, attemptId, questionId, request): UserResponse&lt;br&gt;+ submit(userId, attemptId): CompletionResponse&lt;/div&gt;" vertex="1">
           <mxGeometry height="185" width="380" x="-1590" y="432.5" as="geometry" />
         </mxCell>
-        <mxCell id="ass_service" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;AttemptService&lt;/b&gt;&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;- attemptRepository: AttemptRepository&lt;br&gt;- catalogClient: TestCatalogGrpcClient&lt;br&gt;- gradingService: GradingService&lt;br&gt;- eventPublisher: AttemptCompletedPublisher&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;+ start(userId, testId): Attempt&lt;br&gt;+ getActiveAttempt(userId, attemptId): AttemptDetails&lt;br&gt;+ saveAnswer(attemptId, answer): void&lt;br&gt;+ finish(attemptId): CompletionResponse&lt;/div&gt;" vertex="1">
-          <mxGeometry height="220" width="410" x="-1130" y="415" as="geometry" />
+        <mxCell id="ass_service" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;AttemptService&lt;/b&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;- attemptRepository: AttemptRepository&lt;br&gt;- catalogClient: TestCatalogGrpcClient&lt;br&gt;- gradingService: GradingService&lt;br&gt;- outboxRepository: OutboxEventRepository&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ start(userId, testId): Attempt&lt;br&gt;+ getActiveAttempt(userId, attemptId): AttemptDetails&lt;br&gt;+ saveResponse(attemptId, questionId, response): void&lt;br&gt;+ finish(attemptId): CompletionResponse&lt;br&gt;finish saves attempt + Outbox event in one DB transaction&lt;/div&gt;" vertex="1">
+          <mxGeometry height="260" width="410" x="-1130" y="415" as="geometry" />
         </mxCell>
-        <mxCell id="ass_grpc_client" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;TestCatalogGrpcClient&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#52606d&quot;&gt;«gRPC client»&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;- blockingStub: TestCatalogGrpc.TestCatalogBlockingStub&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;+ getPublishedTest(testId): TestSnapshot&lt;br&gt;+ getGradingKey(testId): TestSnapshot&lt;/div&gt;" vertex="1">
+        <mxCell id="ass_grpc_client" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;TestCatalogGrpcClient&lt;/b&gt;&lt;br&gt;«@grpc/grpc-js client»&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;- client: TestCatalogServiceClient&lt;br&gt;+ getPublishedTest(testId): PublishedTestSnapshot&lt;br&gt;+ getGradingSnapshot(testId): GradingSnapshot&lt;/div&gt;" vertex="1">
           <mxGeometry height="170" width="385" x="-840" y="210" as="geometry" />
         </mxCell>
-        <mxCell id="ass_attempt" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;Attempt&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#52606d&quot;&gt;«entity»&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;- id: Long&lt;br&gt;- userId: Long (Identity ID)&lt;br&gt;- testId: Long (Catalog ID)&lt;br&gt;- startedAt: Instant&lt;br&gt;- finishedAt: Instant?&lt;br&gt;- status: AttemptStatus&lt;br&gt;- responses: List&lt;UserAnswer&gt;&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;+ addOrReplaceAnswer(answer): void&lt;br&gt;+ finish(now): void&lt;br&gt;+ isExpired(now, timeLimit): boolean&lt;/div&gt;" vertex="1">
-          <mxGeometry height="240" width="280" x="-610" y="405" as="geometry" />
+        <mxCell id="ass_attempt" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;Attempt&lt;/b&gt;&lt;br&gt;«entity»&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;- id: Long&lt;br&gt;- userId: Long (external Identity ID)&lt;br&gt;- testId: Long (external Catalog ID)&lt;br&gt;- attemptNumber: Integer&lt;br&gt;- startedAt: Instant&lt;br&gt;- deadlineAt: Instant&lt;br&gt;- finishedAt: Instant?&lt;br&gt;- status: AttemptStatus&lt;br&gt;- responses: List&amp;lt;UserAnswer&amp;gt;&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ addOrReplaceResponse(response): void&lt;br&gt;+ finish(now): void&lt;br&gt;+ isExpired(now): boolean&lt;/div&gt;" vertex="1">
+          <mxGeometry height="240" width="280" x="-580" y="425" as="geometry" />
         </mxCell>
-        <mxCell id="ass_grading" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;GradingService&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size: 11px; color: rgb(82, 96, 109);&quot;&gt;«business logic»&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;+ grade(attempt, gradingKey): GradeResult&lt;br&gt;+ gradeChoice(question, selectedIds): BigDecimal&lt;br&gt;+ gradeText(question, text): BigDecimal&lt;/div&gt;" vertex="1">
+        <mxCell id="ass_grading" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;GradingService&lt;/b&gt;&lt;br&gt;«business logic»&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;- catalogClient: TestCatalogGrpcClient&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ grade(attempt, gradingSnapshot): GradeResult&lt;br&gt;+ gradeChoice(question, selectedIds): Decimal&lt;br&gt;+ gradeText(question, text): Decimal&lt;/div&gt;" vertex="1">
           <mxGeometry height="140" width="352.5" x="-1290" y="195" as="geometry" />
         </mxCell>
-        <mxCell id="ass_answer" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;UserAnswer&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#52606d&quot;&gt;«entity»&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;- id: Long&lt;br&gt;- attemptId: Long&lt;br&gt;- questionId: Long (Catalog ID)&lt;br&gt;- answerId: Long?&lt;br&gt;- textAnswer: String?&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;+ validateFor(questionType): void&lt;/div&gt;" vertex="1">
-          <mxGeometry height="185" width="385" x="-530" y="720" as="geometry" />
+        <mxCell id="ass_answer" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;UserAnswer&lt;/b&gt;&lt;br&gt;«entity»&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;- id: Long&lt;br&gt;- attemptId: Long&lt;br&gt;- questionId: Long (external Catalog ID)&lt;br&gt;- selectedAnswerIds: Set&amp;lt;Long&amp;gt; (external IDs)&lt;br&gt;- textAnswer: String?&lt;br&gt;+ validateFor(questionType): void&lt;/div&gt;" vertex="1">
+          <mxGeometry height="185" width="385" x="-400" y="720" as="geometry" />
         </mxCell>
-        <mxCell id="ass_repository" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;AttemptRepository&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#52606d&quot;&gt;«repository»&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;Spring Data JPA → MySQL assessment_db&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;+ findById(id): Optional&lt;Attempt&gt;&lt;br&gt;+ existsByUserIdAndTestId(userId, testId): boolean&lt;br&gt;+ save(attempt): Attempt&lt;/div&gt;" vertex="1">
-          <mxGeometry height="170" width="370" x="-960" y="715" as="geometry" />
+        <mxCell id="ass_repository" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;Repositories&lt;/b&gt;&lt;br&gt;«MySQL adapters; mysql2/promise»&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;&lt;b&gt;AttemptRepository&lt;/b&gt;: findById, countByUserAndTest, save(attempt, transaction)&lt;br&gt;&lt;b&gt;ResponseRepository&lt;/b&gt;: findByAttempt, save(response, transaction)&lt;br&gt;&lt;b&gt;OutboxEventRepository&lt;/b&gt;: add(event, transaction), findPending, markPublished&lt;/div&gt;" vertex="1">
+          <mxGeometry height="250" width="370" x="-825" y="820" as="geometry" />
         </mxCell>
-        <mxCell id="ass_publisher" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;AttemptCompletedPublisher&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#52606d&quot;&gt;«Kafka producer»&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;- kafkaTemplate: KafkaTemplate&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;+ publish(event): void&lt;br&gt;topic: attempt.completed&lt;/div&gt;" vertex="1">
-          <mxGeometry height="150" width="295" x="-1320" y="705" as="geometry" />
+        <mxCell id="ass_publisher" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;OutboxPublisher&lt;/b&gt;&lt;br&gt;«KafkaJS producer worker»&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;- outboxRepository: OutboxEventRepository&lt;br&gt;- producer: KafkaJS Producer&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ publishPending(): void&lt;br&gt;topic: attempt.completed&lt;/div&gt;" vertex="1">
+          <mxGeometry height="185" width="295" x="-1390" y="707.5" as="geometry" />
         </mxCell>
-        <mxCell id="ass_event" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;AttemptCompletedEvent&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#52606d&quot;&gt;«event»&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;eventId: UUID&lt;br&gt;attemptId: Long&lt;br&gt;userId: Long&lt;br&gt;testId: Long&lt;br&gt;score: BigDecimal&lt;br&gt;maxScore: BigDecimal&lt;br&gt;completedAt: Instant&lt;/div&gt;" vertex="1">
-          <mxGeometry height="170" width="230" x="-1650" y="695" as="geometry" />
+        <mxCell id="ass_event" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;AttemptCompletedEvent&lt;/b&gt;&lt;br&gt;«Kafka JSON contract»&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;eventId: UUID&lt;br&gt;eventVersion: 1&lt;br&gt;attemptId: Long&lt;br&gt;userId: Long&lt;br&gt;teacherId: Long&lt;br&gt;testId: Long&lt;br&gt;score: Decimal&lt;br&gt;maxScore: Decimal&lt;br&gt;completedAt: Instant&lt;br&gt;items: [{questionId, awardedScore, isCorrect}]&lt;/div&gt;" vertex="1">
+          <mxGeometry height="250" width="230" x="-1780" y="675" as="geometry" />
         </mxCell>
         <mxCell id="asse1" edge="1" parent="1" source="ass_controller" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;strokeWidth=1.25;fontSize=11;labelBackgroundColor=#ffffff;" target="ass_service" value="uses">
           <mxGeometry relative="1" as="geometry">
@@ -566,12 +600,12 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="asse2" edge="1" parent="1" source="ass_service" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;strokeWidth=1.25;fontSize=11;labelBackgroundColor=#ffffff;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ass_repository" value="persists attempts / answers">
+        <mxCell id="asse2" edge="1" parent="1" source="ass_service" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;strokeWidth=1.25;fontSize=11;labelBackgroundColor=#ffffff;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ass_repository" value="saves attempt + response + outbox in one transaction">
           <mxGeometry relative="1" x="-0.25" as="geometry">
             <mxPoint as="offset" />
             <Array as="points">
-              <mxPoint x="-775" y="635" />
-              <mxPoint x="-775" y="635" />
+              <mxPoint x="-800" y="750" />
+              <mxPoint x="-640" y="750" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -589,21 +623,16 @@
             <mxPoint x="-1" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="asse6" edge="1" parent="1" source="ass_service" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;strokeWidth=1.25;fontSize=11;labelBackgroundColor=#ffffff;" target="ass_publisher" value="publishes completion">
-          <mxGeometry relative="1" x="-0.2283" as="geometry">
-            <Array as="points">
-              <mxPoint x="-990" y="670" />
-              <mxPoint x="-1202.5" y="670" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="asse7" edge="1" parent="1" source="ass_publisher" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;strokeWidth=1.25;fontSize=11;labelBackgroundColor=#ffffff;" target="ass_event" value="serializes">
+        <mxCell id="asse7" edge="1" parent="1" source="ass_publisher" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;strokeWidth=1.25;fontSize=11;labelBackgroundColor=#ffffff;" target="ass_event" value="serializes and publishes">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="asse8" edge="1" parent="1" source="ass_service" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;strokeWidth=1.25;fontSize=11;labelBackgroundColor=#ffffff;" target="ass_attempt" value="manages">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="asse9" edge="1" parent="1" source="ass_attempt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;strokeWidth=1.25;fontSize=11;labelBackgroundColor=#ffffff;" target="ass_answer" value="1 : 0..*">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="asse10" edge="1" parent="1" source="ass_publisher" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" target="ass_repository" value="loads pending rows; marks published">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
@@ -614,25 +643,25 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="res_controller" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;ResultController&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size: 11px; color: rgb(82, 96, 109);&quot;&gt;«REST Controller»&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align: left;&quot;&gt;+ getResult(attemptId): ResultDetails&lt;br&gt;+ getMyHistory(userId, page): Page&amp;lt;ResultSummary&amp;gt;&lt;/div&gt;&lt;div style=&quot;text-align: left;&quot;&gt;+ getTestResults(testId, page): Page&amp;lt;ResultSummary&amp;gt;&lt;/div&gt;" vertex="1">
+        <mxCell id="res_controller" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;ResultController&lt;/b&gt;&lt;br&gt;«Express router»&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ getResult(requester, attemptId): ResultDetails&lt;br&gt;+ getMyHistory(userId, page, size): Page&amp;lt;ResultSummary&amp;gt;&lt;br&gt;+ getTestResults(teacherId, testId, page, size): Page&amp;lt;ResultSummary&amp;gt;&lt;/div&gt;" vertex="1">
           <mxGeometry height="175" width="385" x="-1551.25" y="402.5" as="geometry" />
         </mxCell>
-        <mxCell id="res_consumer" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;AttemptCompletedConsumer&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#52606d&quot;&gt;«Kafka consumer»&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;- resultService: ResultService&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;+ consume(event): void&lt;br&gt;+ handleFailure(event): void&lt;br&gt;topic: attempt.completed&lt;/div&gt;" vertex="1">
+        <mxCell id="res_consumer" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;AttemptCompletedConsumer&lt;/b&gt;&lt;br&gt;«KafkaJS consumer»&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;- resultService: ResultService&lt;br&gt;+ consume(event): void&lt;br&gt;+ handleFailure(event): void&lt;br&gt;topic: attempt.completed; commit offset only after DB transaction&lt;/div&gt;" vertex="1">
           <mxGeometry height="175" width="390" x="-1083.75" y="132.5" as="geometry" />
         </mxCell>
-        <mxCell id="res_service" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;ResultService&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;- resultRepository: ResultRepository&lt;br&gt;- processedEventRepository: ProcessedEventRepository&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align: left;&quot;&gt;&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;background-color: transparent; text-align: center;&quot;&gt;+ processCompletedAttempt(event)&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;: void&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;font-size: 12px; background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;+ getByAttemptId(attemptId): ResultDetails&lt;/span&gt;&lt;/div&gt;+ getUserHistory(userId, page): Page&amp;lt;ResultSummary&amp;gt;&lt;br&gt;+ getTestResults(testId, page):&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff)); text-align: center;&quot;&gt;Page&amp;lt;ResultSummary&amp;gt;&lt;/span&gt;&lt;/div&gt;" vertex="1">
+        <mxCell id="res_service" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;ResultService&lt;/b&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;- resultRepository: ResultRepository&lt;br&gt;- processedEventRepository: ProcessedEventRepository&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ processCompletedAttempt(event): void&lt;br&gt;+ getByAttemptId(requester, attemptId): ResultDetails&lt;br&gt;+ getUserHistory(userId, page, size): Page&amp;lt;ResultSummary&amp;gt;&lt;br&gt;+ getTestResults(teacherId, testId, page, size): Page&amp;lt;ResultSummary&amp;gt;&lt;br&gt;processing transaction: dedupe + result + items&lt;/div&gt;" vertex="1">
           <mxGeometry height="220" width="415" x="-1096.25" y="380" as="geometry" />
         </mxCell>
-        <mxCell id="res_result" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;Result&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#52606d&quot;&gt;«entity»&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;- id: Long&lt;br&gt;- attemptId: Long (Assessment ID)&lt;br&gt;- userId: Long (Identity ID)&lt;br&gt;- testId: Long (Catalog ID)&lt;br&gt;- score: BigDecimal&lt;br&gt;- maxScore: BigDecimal&lt;br&gt;- percentage: BigDecimal&lt;br&gt;- completedAt: Instant&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;+ calculatePercentage(): BigDecimal&lt;/div&gt;" vertex="1">
+        <mxCell id="res_result" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;Result&lt;/b&gt;&lt;br&gt;«entity»&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;- id: Long&lt;br&gt;- attemptId: Long (external Assessment ID)&lt;br&gt;- userId: Long (external Identity ID)&lt;br&gt;- teacherId: Long (external Identity ID)&lt;br&gt;- testId: Long (external Catalog ID)&lt;br&gt;- score: Decimal&lt;br&gt;- maxScore: Decimal&lt;br&gt;- percentage: Decimal&lt;br&gt;- completedAt: Instant&lt;br&gt;- items: List&amp;lt;ResultItem&amp;gt;&lt;/div&gt;" vertex="1">
           <mxGeometry height="245" width="350" x="-576.25" y="122.5" as="geometry" />
         </mxCell>
-        <mxCell id="res_item" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;ResultItem&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#52606d&quot;&gt;«entity»&lt;/div&gt;&lt;hr/&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;- id: Long&lt;br&gt;- resultId: Long&lt;br&gt;- questionId: Long (Catalog ID)&lt;br&gt;- awardedScore: BigDecimal&lt;br&gt;- isCorrect: Boolean&lt;/div&gt;" vertex="1">
+        <mxCell id="res_item" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;ResultItem&lt;/b&gt;&lt;br&gt;«entity»&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;- id: Long&lt;br&gt;- resultId: Long&lt;br&gt;- questionId: Long (external Catalog ID)&lt;br&gt;- awardedScore: Decimal&lt;br&gt;- isCorrect: Boolean&lt;/div&gt;" vertex="1">
           <mxGeometry height="165" width="350" x="-576.25" y="422.5" as="geometry" />
         </mxCell>
-        <mxCell id="res_event_repo" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;Repositories&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size: 11px; color: rgb(82, 96, 109);&quot;&gt;«repository»&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align: left;&quot;&gt;&lt;b&gt;ResultRepository:&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;eventId: UUID&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;&lt;br&gt;&lt;/div&gt;&lt;div style=&quot;text-align: left;&quot;&gt;&lt;b&gt;ProcessedEventRepository:&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;Spring Data JPA → MySQL analytics_db&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;&lt;div&gt;&lt;b&gt;ResultRepository:&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;+ exists(eventId): boolean&lt;br&gt;+ markProcessed(eventId): void&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;&lt;/div&gt;&lt;div style=&quot;text-align: left;&quot;&gt;&lt;div style=&quot;font-size: 12px;&quot;&gt;&lt;br&gt;&lt;/div&gt;&lt;div style=&quot;font-size: 12px;&quot;&gt;&lt;div&gt;&lt;b&gt;ProcessedEventRepository:&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;&quot;&gt;+ findByAttemptId(id): Optional&amp;lt;Result&amp;gt;&lt;br&gt;+ findByUserId(userId, page): Page&amp;lt;Result&amp;gt;&lt;/div&gt;&lt;div style=&quot;&quot;&gt;+ findByTestId(testId, page): Page&lt;br&gt;+ save(result): Result&lt;/div&gt;&lt;/div&gt;" vertex="1">
+        <mxCell id="res_event_repo" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;Repositories&lt;/b&gt;&lt;br&gt;«MySQL adapters; mysql2/promise»&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;&lt;b&gt;ResultRepository&lt;/b&gt;&lt;br&gt;findByAttemptId, findByUserId, findByTestAndTeacher, save(result, transaction)&lt;br&gt;&lt;br&gt;&lt;b&gt;ProcessedEventRepository&lt;/b&gt;&lt;br&gt;exists(eventId), insert(eventId, version, transaction)&lt;br&gt;&lt;br&gt;Processed event ID is unique; both repositories use the same transaction.&lt;/div&gt;" vertex="1">
           <mxGeometry height="287.5" width="308.75" x="-1040" y="672.5" as="geometry" />
         </mxCell>
-        <mxCell id="res_event" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;AttemptCompletedEvent&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size: 11px; color: rgb(82, 96, 109);&quot;&gt;«Kafka contract»&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;attemptId: Long&lt;br&gt;userId: Long&lt;br&gt;testId: Long&lt;br&gt;score: BigDecimal&lt;br&gt;maxScore: BigDecimal&lt;br&gt;completedAt: Instant&lt;/div&gt;" vertex="1">
+        <mxCell id="res_event" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4f6b86;fontSize=12;align=center;verticalAlign=top;spacing=8;" value="&lt;b&gt;AttemptCompletedEvent&lt;/b&gt;&lt;br&gt;«Kafka contract v1»&lt;hr/&gt;&lt;div style=&quot;text-align:left&quot;&gt;eventId: UUID&lt;br&gt;eventVersion: Integer&lt;br&gt;attemptId: Long&lt;br&gt;userId: Long&lt;br&gt;teacherId: Long&lt;br&gt;testId: Long&lt;br&gt;score: Decimal&lt;br&gt;maxScore: Decimal&lt;br&gt;completedAt: Instant&lt;br&gt;items: [{questionId, awardedScore, isCorrect}]&lt;/div&gt;" vertex="1">
           <mxGeometry height="220" width="385" x="-1576.25" y="110" as="geometry" />
         </mxCell>
         <mxCell id="rese1" edge="1" parent="1" source="res_controller" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;strokeWidth=1.25;fontSize=11;labelBackgroundColor=#ffffff;" target="res_service" value="uses">
@@ -662,14 +691,14 @@
     </mxGraphModel>
   </diagram>
   <diagram name="7. Черновые API-контракты" id="api_contracts">
-    <mxGraphModel dx="1796" dy="1177" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="1796" dy="1177" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1010" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="ah0" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d9eaf7;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Сервис&lt;/b&gt;" vertex="1">
           <mxGeometry height="42" width="190" x="35" y="95" as="geometry" />
         </mxCell>
-        <mxCell id="ah1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d9eaf7;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Метод и URL&lt;/b&gt;" vertex="1">
+        <mxCell id="ah1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d9eaf7;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacing=8;" value="Метод и путь (base URL указан в OpenAPI)" vertex="1">
           <mxGeometry height="42" width="330" x="233" y="95" as="geometry" />
         </mxCell>
         <mxCell id="ah2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d9eaf7;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Назначение / входные данные&lt;/b&gt;" vertex="1">
@@ -687,7 +716,7 @@
         <mxCell id="ar0c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="POST /auth/register" vertex="1">
           <mxGeometry height="54" width="330" x="233" y="142" as="geometry" />
         </mxCell>
-        <mxCell id="ar0c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="email, password, firstName, lastName, role" vertex="1">
+        <mxCell id="ar0c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="email, password, firstName, lastName, role; teacherInviteCode для teacher" vertex="1">
           <mxGeometry height="54" width="570" x="571" y="142" as="geometry" />
         </mxCell>
         <mxCell id="ar0c3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="201 UserResponse" vertex="1">
@@ -744,7 +773,7 @@
         <mxCell id="ar4c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="Catalog" vertex="1">
           <mxGeometry height="54" width="190" x="35" y="374" as="geometry" />
         </mxCell>
-        <mxCell id="ar4c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="POST /tests/{id}/questions" vertex="1">
+        <mxCell id="ar4c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="POST /tests/{testId}/questions" vertex="1">
           <mxGeometry height="54" width="330" x="233" y="374" as="geometry" />
         </mxCell>
         <mxCell id="ar4c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="text, type, answers[]" vertex="1">
@@ -759,7 +788,7 @@
         <mxCell id="ar5c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f8fb;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="Catalog" vertex="1">
           <mxGeometry height="54" width="190" x="35" y="432" as="geometry" />
         </mxCell>
-        <mxCell id="ar5c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f8fb;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="POST /tests/{id}/publish" vertex="1">
+        <mxCell id="ar5c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f8fb;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="POST /tests/{testId}/publish" vertex="1">
           <mxGeometry height="54" width="330" x="233" y="432" as="geometry" />
         </mxCell>
         <mxCell id="ar5c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f8fb;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="путь testId; Bearer JWT" vertex="1">
@@ -774,7 +803,7 @@
         <mxCell id="ar6c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="Catalog" vertex="1">
           <mxGeometry height="54" width="190" x="35" y="490" as="geometry" />
         </mxCell>
-        <mxCell id="ar6c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="GET /tests?published=true&amp;page=0" vertex="1">
+        <mxCell id="ar6c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="GET /tests?page=0&amp;size=20" vertex="1">
           <mxGeometry height="54" width="330" x="233" y="490" as="geometry" />
         </mxCell>
         <mxCell id="ar6c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="фильтр и пагинация" vertex="1">
@@ -804,7 +833,7 @@
         <mxCell id="ar8c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="Assessment" vertex="1">
           <mxGeometry height="54" width="190" x="35" y="606" as="geometry" />
         </mxCell>
-        <mxCell id="ar8c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="GET /attempts/{id}" vertex="1">
+        <mxCell id="ar8c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="GET /attempts/{attemptId}" vertex="1">
           <mxGeometry height="54" width="330" x="233" y="606" as="geometry" />
         </mxCell>
         <mxCell id="ar8c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="Bearer JWT" vertex="1">
@@ -819,7 +848,7 @@
         <mxCell id="ar9c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f8fb;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="Assessment" vertex="1">
           <mxGeometry height="54" width="190" x="35" y="664" as="geometry" />
         </mxCell>
-        <mxCell id="ar9c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f8fb;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="PUT /attempts/{id}/answers/{questionId}" vertex="1">
+        <mxCell id="ar9c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f8fb;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="PUT /attempts/{attemptId}/responses/{questionId}" vertex="1">
           <mxGeometry height="54" width="330" x="233" y="664" as="geometry" />
         </mxCell>
         <mxCell id="ar9c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f8fb;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="{ &quot;answerIds&quot;: [3] } или { &quot;textAnswer&quot;: &quot;...&quot; }" vertex="1">
@@ -834,16 +863,16 @@
         <mxCell id="ar10c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="Assessment" vertex="1">
           <mxGeometry height="54" width="190" x="35" y="722" as="geometry" />
         </mxCell>
-        <mxCell id="ar10c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="POST /attempts/{id}/submit" vertex="1">
+        <mxCell id="ar10c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="POST /attempts/{attemptId}/submit" vertex="1">
           <mxGeometry height="54" width="330" x="233" y="722" as="geometry" />
         </mxCell>
         <mxCell id="ar10c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="пустое тело; досрочное завершение" vertex="1">
           <mxGeometry height="54" width="570" x="571" y="722" as="geometry" />
         </mxCell>
-        <mxCell id="ar10c3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="200 CompletionResponse" vertex="1">
+        <mxCell id="ar10c3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="200 CompletionResponse (result pending)" vertex="1">
           <mxGeometry height="54" width="280" x="1149" y="722" as="geometry" />
         </mxCell>
-        <mxCell id="ar10c4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="403 чужая попытка; 409 уже завершена" vertex="1">
+        <mxCell id="ar10c4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="401 token; 403 чужая попытка; 409 завершена" vertex="1">
           <mxGeometry height="54" width="350" x="1437" y="722" as="geometry" />
         </mxCell>
         <mxCell id="ar11c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f8fb;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="Results" vertex="1">
@@ -864,7 +893,7 @@
         <mxCell id="ar12c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="Results" vertex="1">
           <mxGeometry height="54" width="190" x="35" y="838" as="geometry" />
         </mxCell>
-        <mxCell id="ar12c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="GET /tests/{id}/results?page=0" vertex="1">
+        <mxCell id="ar12c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="GET /tests/{testId}/results?page=0&amp;size=20" vertex="1">
           <mxGeometry height="54" width="330" x="233" y="838" as="geometry" />
         </mxCell>
         <mxCell id="ar12c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="сводка попыток теста преподавателя" vertex="1">
@@ -875,6 +904,9 @@
         </mxCell>
         <mxCell id="ar12c4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c5d2df;fontSize=11;align=left;verticalAlign=middle;spacing=6;" value="403 нет прав; 404 тест" vertex="1">
           <mxGeometry height="54" width="350" x="1437" y="838" as="geometry" />
+        </mxCell>
+        <mxCell id="api_contract_note" value="Полные схемы запросов/ответов и весь перечень методов: docs/openapi/*.yaml. Base URL указан в сервере каждой спецификации." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f8fb;strokeColor=#6c8ebf;fontSize=12;align=left;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="35" y="920" width="1752" height="52" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

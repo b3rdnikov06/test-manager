@@ -1,0 +1,93 @@
+openapi: 3.1.0
+info:
+  title: Results & Analytics Service API
+  version: 1.0.0-draft
+  description: Проектный REST-контракт чтения результатов. Итог создаётся асинхронно из события Kafka attempt.completed.
+servers:
+  - url: http://localhost:3004/api/v1
+security:
+  - bearerAuth: []
+paths:
+  /results/me:
+    get:
+      summary: История результатов текущего студента
+      x-roles: [student]
+      parameters:
+        - { in: query, name: page, schema: { type: integer, minimum: 0, default: 0 } }
+        - { in: query, name: size, schema: { type: integer, minimum: 1, maximum: 100, default: 20 } }
+      responses:
+        '200': { description: Страница кратких результатов, content: { application/json: { schema: { $ref: '#/components/schemas/PageResultSummary' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /results/attempts/{attemptId}:
+    get:
+      summary: Получить подробный результат попытки
+      parameters:
+        - { in: path, name: attemptId, required: true, schema: { type: integer, format: int64 } }
+      responses:
+        '200': { description: Подробный результат, content: { application/json: { schema: { $ref: '#/components/schemas/ResultDetails' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /tests/{testId}/results:
+    get:
+      summary: Сводка результатов теста для его преподавателя
+      x-roles: [teacher]
+      parameters:
+        - { in: path, name: testId, required: true, schema: { type: integer, format: int64 } }
+        - { in: query, name: page, schema: { type: integer, minimum: 0, default: 0 } }
+        - { in: query, name: size, schema: { type: integer, minimum: 1, maximum: 100, default: 20 } }
+      responses:
+        '200': { description: Страница результатов, content: { application/json: { schema: { $ref: '#/components/schemas/PageResultSummary' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
+  schemas:
+    ResultSummary:
+      type: object
+      required: [attemptId, userId, testId, score, maxScore, percentage, completedAt]
+      properties:
+        attemptId: { type: integer, format: int64 }
+        userId: { type: integer, format: int64 }
+        testId: { type: integer, format: int64 }
+        score: { type: number, format: decimal }
+        maxScore: { type: number, format: decimal }
+        percentage: { type: number, format: decimal, minimum: 0, maximum: 100 }
+        completedAt: { type: string, format: date-time }
+    ResultDetails:
+      allOf:
+        - { $ref: '#/components/schemas/ResultSummary' }
+        - type: object
+          required: [items]
+          properties:
+            items:
+              type: array
+              items:
+                type: object
+                required: [questionId, awardedScore, isCorrect]
+                properties:
+                  questionId: { type: integer, format: int64 }
+                  awardedScore: { type: number, format: decimal }
+                  isCorrect: { type: boolean }
+    PageResultSummary:
+      type: object
+      required: [content, page, size, totalElements, totalPages]
+      properties:
+        content: { type: array, items: { $ref: '#/components/schemas/ResultSummary' } }
+        page: { type: integer }
+        size: { type: integer }
+        totalElements: { type: integer }
+        totalPages: { type: integer }
+    ApiError:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: string }
+        message: { type: string }
+        details: { type: array, items: { type: object } }
+  responses:
+    Unauthorized: { description: Требуется действительный JWT, content: { application/json: { schema: { $ref: '#/components/schemas/ApiError' } } } }
+    Forbidden: { description: Пользователь не имеет права читать этот результат или тест, content: { application/json: { schema: { $ref: '#/components/schemas/ApiError' } } } }
+    NotFound: { description: Результат или тест не найден, content: { application/json: { schema: { $ref: '#/components/schemas/ApiError' } } } }
