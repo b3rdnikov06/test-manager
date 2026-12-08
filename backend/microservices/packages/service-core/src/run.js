@@ -3,12 +3,12 @@ const { readConfig } = require('./config');
 const { createService } = require('./index');
 const { startTelemetry } = require('./telemetry');
 
-async function runService() {
+async function runService(options = {}) {
   let stopTelemetry;
   try {
     const config = readConfig();
     stopTelemetry = await startTelemetry(config.serviceName, config.otelEndpoint);
-    const service = createService(config);
+    const service = createService(config, options.configureApp);
     const server = service.app.listen(config.port, '0.0.0.0', () => {
       logs.getLogger(config.serviceName).emit({
         severityNumber: SeverityNumber.INFO,

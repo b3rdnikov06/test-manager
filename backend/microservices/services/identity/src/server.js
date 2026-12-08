@@ -1,2 +1,4 @@
 const { runService } = require('@test-manager/service-core/src/run');
-runService();
+const { registerIdentityRoutes } = require('./identity');
+
+runService({ configureApp: (app, dependencies) => registerIdentityRoutes(app, dependencies) });
