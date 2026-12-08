@@ -1,0 +1,12 @@
+USE identity_db;
+SET @has_family = (SELECT COUNT(*) FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = 'refresh_tokens' AND column_name = 'token_family_id');
+SET @sql = IF(@has_family = 0, 'ALTER TABLE refresh_tokens ADD COLUMN token_family_id CHAR(36) NULL AFTER token_hash', 'SELECT 1');
+PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
+SET @has_replaced = (SELECT COUNT(*) FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = 'refresh_tokens' AND column_name = 'replaced_by_token_hash');
+SET @sql = IF(@has_replaced = 0, 'ALTER TABLE refresh_tokens ADD COLUMN replaced_by_token_hash CHAR(64) NULL AFTER token_family_id', 'SELECT 1');
+PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
+UPDATE refresh_tokens SET token_family_id = UUID() WHERE token_family_id IS NULL;
+ALTER TABLE refresh_tokens MODIFY COLUMN token_family_id CHAR(36) NOT NULL;
+SET @has_index = (SELECT COUNT(*) FROM information_schema.statistics WHERE table_schema = DATABASE() AND table_name = 'refresh_tokens' AND index_name = 'idx_refresh_family');
+SET @sql = IF(@has_index = 0, 'CREATE INDEX idx_refresh_family ON refresh_tokens (user_id, token_family_id)', 'SELECT 1');
+PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;

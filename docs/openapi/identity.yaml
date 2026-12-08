@@ -1,8 +1,8 @@
 openapi: 3.1.0
 info:
   title: Identity Service API
-  version: 1.0.0-draft
-  description: Проектный контракт Identity Service. До реализации будет опубликована runtime-спецификация.
+  version: 1.0.0
+  description: Реализованный контракт Identity Service. Access-токен RS256 живёт 15 минут; refresh-токен хранится только в виде SHA-256-хеша, живёт 30 дней и ротируется при каждом обновлении.
 servers:
   - url: http://localhost:3001/api/v1
 tags:
@@ -22,6 +22,7 @@ paths:
       responses:
         '201': { description: Пользователь создан, content: { application/json: { schema: { $ref: '#/components/schemas/UserProfile' } } } }
         '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
         '409': { description: Email уже зарегистрирован, content: { application/json: { schema: { $ref: '#/components/schemas/ApiError' } } } }
   /auth/login:
     post:
@@ -40,7 +41,8 @@ paths:
   /auth/refresh:
     post:
       tags: [Authentication]
-      summary: Обновление пары токенов
+      summary: Ротация пары токенов
+      description: Погашает refresh-токен и выдаёт новый. Повторное предъявление уже погашенного токена отзывает всю цепочку сессии.
       security: []
       requestBody:
         required: true
@@ -56,7 +58,8 @@ paths:
   /auth/password-reset/request:
     post:
       tags: [Authentication]
-      summary: Запросить одноразовый код сброса пароля
+      summary: Запросить сброс пароля
+      description: Локальная заглушка возвращает постоянный код 55555 в сообщении ответа. Она включена только в Compose для разработки; при отключённой заглушке возвращается 501.
       security: []
       requestBody:
         required: true
@@ -67,12 +70,21 @@ paths:
               required: [email]
               properties: { email: { type: string, format: email } }
       responses:
-        '202': { description: Запрос принят; одинаковый ответ возвращается для существующего и неизвестного email }
+        '202':
+          description: Запрос принят; одинаковый ответ возвращается для существующего и неизвестного email
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [message]
+                properties: { message: { type: string, example: 'Локальная заглушка: для подтверждения используйте код 55555' } }
         '400': { $ref: '#/components/responses/BadRequest' }
+        '501': { $ref: '#/components/responses/NotConfigured' }
   /auth/password-reset/confirm:
     post:
       tags: [Authentication]
       summary: Сбросить пароль одноразовым кодом
+      description: В локальной заглушке код всегда равен 55555 и действует 10 минут после запроса для существующего аккаунта. Код хранится в БД только в виде SHA-256-хеша; успешное подтверждение заменяет пароль и отзывает refresh-сессии. При отключённой заглушке возвращается 501.
       security: []
       requestBody:
         required: true
@@ -83,16 +95,18 @@ paths:
               required: [email, code, newPassword]
               properties:
                 email: { type: string, format: email }
-                code: { type: string, minLength: 6, maxLength: 10 }
-                newPassword: { type: string, minLength: 8, maxLength: 128 }
+                code: { type: string, const: '55555' }
+                newPassword: { type: string, minLength: 8, maxLength: 72, description: Не более 72 байт в UTF-8 из-за ограничений BCrypt }
       responses:
-        '204': { description: Пароль сброшен; одноразовый код погашен, все refresh-токены отозваны }
+        '204': { description: Пароль сброшен; код погашен, все refresh-токены отозваны }
         '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
+        '501': { $ref: '#/components/responses/NotConfigured' }
   /auth/logout:
     post:
       tags: [Authentication]
-      summary: Отзыв refresh-токена текущей сессии
+      summary: Отзыв refresh-цепочки текущей сессии
+      description: Отзывает все токены цепочки, которой принадлежит переданный refresh-токен. Повторный отзыв безопасен и идемпотентен; access-токен действует до истечения, не более 15 минут.
       security: [{ bearerAuth: [] }]
       requestBody:
         required: true
@@ -104,6 +118,7 @@ paths:
               properties: { refreshToken: { type: string } }
       responses:
         '204': { description: Сессия завершена; access-токен действует не дольше своего короткого срока жизни }
+        '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
   /users/me:
     get:
@@ -146,7 +161,7 @@ paths:
               required: [currentPassword, newPassword]
               properties:
                 currentPassword: { type: string, minLength: 8 }
-                newPassword: { type: string, minLength: 8, maxLength: 128 }
+                newPassword: { type: string, minLength: 8, maxLength: 72, description: Не более 72 байт в UTF-8 из-за ограничений BCrypt }
       responses:
         '204': { description: Пароль изменён }
         '400': { $ref: '#/components/responses/BadRequest' }
@@ -168,12 +183,12 @@ components:
       type: object
       required: [email, password, firstName, lastName, role]
       properties:
-        email: { type: string, format: email, maxLength: 255 }
-        password: { type: string, minLength: 8, maxLength: 128 }
+        email: { type: string, format: email, maxLength: 254 }
+        password: { type: string, minLength: 8, maxLength: 72, description: Не более 72 байт в UTF-8 из-за ограничений BCrypt }
         firstName: { type: string, minLength: 1, maxLength: 100 }
         lastName: { type: string, minLength: 1, maxLength: 100 }
         role: { type: string, enum: [student, teacher] }
-        teacherInviteCode: { type: string, description: Обязателен только для регистрации преподавателя }
+        teacherInviteCode: { type: string, description: Обязателен только для регистрации преподавателя; код хранится в локальном .env }
       allOf:
         - if:
             properties: { role: { const: teacher } }
@@ -198,7 +213,7 @@ components:
       type: object
       required: [id, firstName, lastName, email, role]
       properties:
-        id: { type: integer, format: int64 }
+        id: { type: string, pattern: '^[0-9]+$', description: BIGINT идентификатор в десятичной записи, чтобы не терять точность в JavaScript }
         firstName: { type: string }
         lastName: { type: string }
         email: { type: string, format: email }
@@ -220,4 +235,7 @@ components:
       content: { application/json: { schema: { $ref: '#/components/schemas/ApiError' } } }
     Forbidden:
       description: Недостаточно прав
+      content: { application/json: { schema: { $ref: '#/components/schemas/ApiError' } } }
+    NotConfigured:
+      description: Функция пока недоступна, поскольку почтовый провайдер не подключён
       content: { application/json: { schema: { $ref: '#/components/schemas/ApiError' } } }
