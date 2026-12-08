@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package testcatalog.v1;
+
+service TestCatalogService {
+  rpc GetPublishedTest(GetTestRequest) returns (PublishedTestSnapshot);
+  rpc GetGradingSnapshot(GetTestRequest) returns (GradingSnapshot);
+}
+
+message GetTestRequest {
+  int64 test_id = 1;
+}
+
+message PublishedTestSnapshot {
+  int64 test_id = 1;
+  string title = 2;
+  int32 time_limit_minutes = 3;
+  repeated PublishedQuestion questions = 4;
+}
+
+message PublishedQuestion {
+  int64 question_id = 1;
+  string text = 2;
+  string type = 3;
+  int32 order_index = 4;
+  repeated PublicAnswer answers = 5;
+}
+
+message PublicAnswer {
+  int64 answer_id = 1;
+  string text = 2;
+}
+
+message GradingSnapshot {
+  int64 test_id = 1;
+  int32 time_limit_minutes = 2;
+  int64 teacher_id = 3;
+  repeated GradingQuestion questions = 4;
+}
+
+message GradingQuestion {
+  int64 question_id = 1;
+  string type = 2;
+  repeated int64 correct_answer_ids = 3;
+  string correct_text = 4;
+}

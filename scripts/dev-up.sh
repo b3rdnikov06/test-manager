@@ -22,6 +22,9 @@ fi
 if ! grep -Eq '^TEACHER_INVITE_CODE=.+$' .env; then
   set_env TEACHER_INVITE_CODE "$(openssl rand -hex 24)"
 fi
+if ! grep -Eq '^CATALOG_GRPC_SHARED_SECRET=.+$' .env; then
+  set_env CATALOG_GRPC_SHARED_SECRET "$(openssl rand -hex 32)"
+fi
 chmod 600 .env
 docker compose up --build -d --wait --wait-timeout 180
 printf '\n%s\n' 'Сервисы запущены. Состояние: npm run dev:ps; логи: npm run dev:logs.'

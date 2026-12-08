@@ -36,7 +36,7 @@ function createService(config, configureApp) {
   app.use(express.json({ limit: '1mb' }));
   app.use('/health', createHealthRouter({ config, pool, redis, checkKafka }));
   if (config.serviceName !== 'identity-service') app.use('/api/v1', authenticate(config));
-  if (configureApp) configureApp(app, { pool, config, authenticate: () => authenticate(config), requireRole });
+  if (configureApp) configureApp(app, { pool, redis, config, authenticate: () => authenticate(config), requireRole });
   else app.get('/api/v1', (req, res) => res.json({ service: config.serviceName, status: 'scaffold', userId: req.auth?.userId, role: req.auth?.role }));
   app.use((_req, res) => res.status(404).json({ code: 'NOT_FOUND', message: 'Маршрут не найден' }));
   app.use((error, _req, res, _next) => {
@@ -54,7 +54,7 @@ function createService(config, configureApp) {
     if (redis) await redis.quit().catch(() => {});
     await pool.end();
   }
-  return { app, close };
+  return { app, close, pool, redis };
 }
 
 module.exports = { createService, authenticate, requireRole };

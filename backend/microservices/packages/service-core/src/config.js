@@ -63,6 +63,12 @@ function readConfig() {
       password: required('REDIS_PASSWORD'),
       connectTimeout: 1500
     } : null,
+    catalogGrpc: ['test-catalog-service', 'assessment-service'].includes(process.env.SERVICE_NAME) ? {
+      target: process.env.SERVICE_NAME === 'assessment-service' ? required('CATALOG_GRPC_TARGET') : null,
+      sharedSecret: required('CATALOG_GRPC_SHARED_SECRET'),
+      port: Number(process.env.CATALOG_GRPC_PORT || 50051)
+    } : null,
+    publishedTestCacheTtlSeconds: Number(process.env.PUBLISHED_TEST_CACHE_TTL_SECONDS || 300),
     kafka: process.env.KAFKA_ENABLED === 'true' ? {
       brokers: (process.env.KAFKA_BROKERS || 'kafka:9092').split(',').map((item) => item.trim()),
       clientId: `${process.env.SERVICE_NAME}-healthcheck`

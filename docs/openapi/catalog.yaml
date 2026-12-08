@@ -1,8 +1,8 @@
 openapi: 3.1.0
 info:
   title: Test Catalog Service API
-  version: 1.0.0-draft
-  description: Проектный REST-контракт каталога. Правильные ответы доступны только внутреннему gRPC-клиенту Assessment.
+  version: 1.0.0
+  description: Реализованный REST-контракт каталога. Опубликованные структуры кэшируются в Redis; признаки правильных ответов не выдаются в публичном каталоге и опубликованных REST-ответах, ключ опубликованного теста доступен Assessment через аутентифицированный gRPC. Преподаватель видит ключ только в принадлежащем ему черновике.
 servers:
   - url: http://localhost:3002/api/v1
 tags:
@@ -47,7 +47,8 @@ paths:
       - { in: path, name: testId, required: true, schema: { type: integer, format: int64 } }
     get:
       tags: [Tests]
-      summary: Получить тест; полный ключ ответов не возвращается
+      summary: Получить тест; ключ черновика видит только его преподаватель
+      description: Для опубликованного теста возвращается структура без признаков правильности. Для принадлежащего преподавателю черновика признаки правильных ответов доступны только владельцу.
       responses:
         '200': { description: Данные теста в соответствии с правами пользователя, content: { application/json: { schema: { $ref: '#/components/schemas/TestDetails' } } } }
         '401': { $ref: '#/components/responses/Unauthorized' }
@@ -125,6 +126,16 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/Conflict' }
+    delete:
+      tags: [Questions]
+      summary: Удалить вопрос из черновика
+      x-roles: [teacher]
+      responses:
+        '204': { description: Вопрос удалён }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
   /questions/{questionId}/answers:
     post:
       tags: [Questions]
@@ -136,7 +147,7 @@ paths:
         required: true
         content: { application/json: { schema: { $ref: '#/components/schemas/AnswerInput' } } }
       responses:
-        '201': { description: Вариант добавлен; значение correct никогда не возвращается наружу, content: { application/json: { schema: { $ref: '#/components/schemas/AnswerView' } } } }
+        '201': { description: Вариант добавлен; значение correct возвращается только преподавателю-владельцу черновика, content: { application/json: { schema: { $ref: '#/components/schemas/AnswerView' } } } }
         '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
@@ -169,16 +180,6 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/Conflict' }
-    delete:
-      tags: [Questions]
-      summary: Удалить вопрос из черновика
-      x-roles: [teacher]
-      responses:
-        '204': { description: Вопрос удалён }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '404': { $ref: '#/components/responses/NotFound' }
-        '409': { $ref: '#/components/responses/Conflict' }
 components:
   securitySchemes:
     bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
@@ -187,23 +188,23 @@ components:
       type: object
       required: [title, timeLimitMinutes]
       properties:
-        title: { type: string, minLength: 1, maxLength: 255 }
+        title: { type: string, minLength: 1, maxLength: 200 }
         description: { type: [string, 'null'] }
         timeLimitMinutes: { type: integer, minimum: 5, maximum: 30 }
-        attemptsLimit: { type: integer, minimum: 1, default: 1 }
+        attemptsLimit: { type: integer, minimum: 1, maximum: 10, default: 1 }
     UpdateTestRequest:
       type: object
       minProperties: 1
       properties:
-        title: { type: string, minLength: 1, maxLength: 255 }
+        title: { type: string, minLength: 1, maxLength: 200 }
         description: { type: [string, 'null'] }
         timeLimitMinutes: { type: integer, minimum: 5, maximum: 30 }
     Test:
       type: object
       required: [id, authorId, title, timeLimitMinutes, attemptsLimit, published]
       properties:
-        id: { type: integer, format: int64 }
-        authorId: { type: integer, format: int64 }
+        id: { type: string, pattern: '^[0-9]+$' }
+        authorId: { type: string, pattern: '^[0-9]+$' }
         title: { type: string }
         description: { type: [string, 'null'] }
         timeLimitMinutes: { type: integer }
@@ -240,7 +241,7 @@ components:
       type: object
       required: [id, text, type, orderIndex, answers]
       properties:
-        id: { type: integer, format: int64 }
+        id: { type: string, pattern: '^[0-9]+$' }
         text: { type: string }
         type: { type: string, enum: [single, multiple, text] }
         orderIndex: { type: integer }
@@ -251,8 +252,9 @@ components:
       type: object
       required: [id, text]
       properties:
-        id: { type: integer, format: int64 }
+        id: { type: string, pattern: '^[0-9]+$' }
         text: { type: string }
+        correct: { type: boolean, description: Только в ответе преподавателю для принадлежащего ему черновика; в опубликованных и доступных студенту структурах отсутствует. }
     PageTest:
       type: object
       required: [content, page, size, totalElements, totalPages]
