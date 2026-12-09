@@ -49,6 +49,7 @@ function readConfig() {
       user: required('MYSQL_USER'),
       password: required('MYSQL_PASSWORD'),
       database: required('MYSQL_DATABASE'),
+      timezone: 'Z',
       supportBigNumbers: true,
       bigNumberStrings: true,
       connectionLimit: Number(process.env.MYSQL_CONNECTION_LIMIT || 10),

@@ -53,13 +53,17 @@
 - `POST /attempts` — начать попытку по `testId`; userId берётся из JWT; успех `201`; ошибки `400`, `401`, `404`, `409`.
 - `GET /attempts/{attemptId}` — получить собственную попытку с вопросами без правильных ответов; успех `200`; ошибки `401`, `403`, `404`, `410`.
 - `PUT /attempts/{attemptId}/responses/{questionId}` — сохранить/заменить выбранные `answerIds` либо `textAnswer`; успех `200`; ошибки `400`, `401`, `403`, `404`, `409`.
-- `POST /attempts/{attemptId}/submit` — досрочно завершить попытку; успех `200` с состоянием результата `PENDING`; ошибки `401`, `403`, `404`, `409`.
+- `POST /attempts/{attemptId}/submit` — досрочно завершить попытку; повторный вызов безопасен; успех `200` с состоянием результата `PENDING`; ошибки `400`, `401`, `403`, `404`.
+
+Attempt deadline контролируется и при запросах, и фоновым worker-ом. При истечении времени attempt получает статус `EXPIRED` и публикует то же событие завершения с сохранёнными ответами. Попытка оценивается по snapshot из Test Catalog; студент получает только публичные варианты ответов. Текст сравнивается после Unicode normalization, свёртки пробелов и приведения регистра; закрытый вопрос засчитывается только при полном совпадении множества выбранных вариантов с ключом.
 
 ### Results & Analytics Service
 
 - `GET /results/me?page=&size=` — история текущего студента; успех `200`; ошибка `401`.
 - `GET /results/attempts/{attemptId}` — подробный результат для владельца попытки или преподавателя-владельца теста; успех `200`; ошибки `401`, `403`, `404`.
 - `GET /tests/{testId}/results?page=&size=` — сводка преподавателя по своему тесту; успех `200`; ошибки `401`, `403`, `404`.
+
+REST-контракты Assessment и Results описаны в `docs/openapi/assessment.yaml` и `docs/openapi/results.yaml`. BIGINT идентификаторы сериализуются строками, чтобы не терять точность JavaScript.
 
 Все методы и схемы полей, запросов и ответов подробнее описаны в четырёх OpenAPI 3.1 черновиках: `docs/openapi/identity.yaml`, `catalog.yaml`, `assessment.yaml`, `results.yaml`. После реализации эти черновики заменяются/сверяются с автоматически генерируемой Swagger/OpenAPI документацией каждого Express-сервиса.
 
@@ -90,12 +94,12 @@ Assessment публикует событие в topic `attempt.completed` с Kaf
 |---|---|---|---|
 | `identity_db` | Identity | `users`, `refresh_tokens`, `password_reset_tokens` | — |
 | `catalog_db` | Test Catalog | `tests`, `questions`, `answers` | `tests.author_id` — внешний Identity ID, без FK в чужую БД |
-| `assessment_db` | Assessment | `attempts`, `responses`, `response_selections`, `outbox_events` | user/test/answer IDs — внешние ссылки без межбазовых FK |
+| `assessment_db` | Assessment | `attempts`, `attempt_counters`, `responses`, `response_selections`, `outbox_events` | user/test/answer IDs — внешние ссылки без межбазовых FK |
 | `analytics_db` | Results | `results`, `result_items`, `processed_events` | attempt/user/teacher/test/question IDs — внешние ссылки без межбазовых FK |
 
 Для локальной учебной установки эти четыре базы могут находиться на одном сервере MySQL, но у каждой схемы только один владелец. Миграции — версионированные SQL-файлы. Даты и время хранятся как `DATETIME(6)` в UTC, поскольку `TIMESTAMPTZ` не является типом MySQL.
 
-`responses` имеет не более одной строки на вопрос попытки. Для множественного выбора отдельные строки хранятся в `response_selections`; `answer_id` там — внешний Catalog ID, поэтому внешнего FK нет. `attempts` имеет `attempt_number` и уникальность `(user_id, test_id, attempt_number)`, лимит попыток проверяет сервис по `tests.attempts_limit`. Публикация валидирует число вопросов, структуру вариантов и правильные ответы.
+`responses` имеет не более одной строки на вопрос попытки. Для множественного выбора отдельные строки хранятся в `response_selections`; `answer_id` там — внешний Catalog ID, поэтому внешнего FK нет. `attempts` имеет `attempt_number` и уникальность `(user_id, test_id, attempt_number)`. `attempt_counters` хранит число использованных попыток и предоставляет строку для блокировки при одновременном запуске; лимит сверяется с `tests.attempts_limit`, полученным через gRPC. Публикация валидирует число вопросов, структуру вариантов и правильные ответы.
 
 MySQL-доступ выполняют репозитории на `mysql2/promise` с подготовленными запросами; связанные изменения используют транзакции. ORM в задании рекомендован, но не обязателен, поэтому для минимизации переписывания текущего слоя сохраняется mysql2. Сырой `schema.sql` с `DROP TABLE` не используется для обновления данных; схема переводится на версии миграций.
 

@@ -1,8 +1,8 @@
 openapi: 3.1.0
 info:
   title: Assessment Service API
-  version: 1.0.0-draft
-  description: Проектный REST-контракт попыток. Полная проверочная структура загружается из Test Catalog по внутреннему gRPC.
+  version: 1.0.0
+  description: Реализованный REST-контракт попыток. Тесты и ключ оценивания загружаются из Test Catalog по внутреннему gRPC; завершение публикуется через транзакционный Outbox.
 servers:
   - url: http://localhost:3003/api/v1
 security:
@@ -11,6 +11,7 @@ paths:
   /attempts:
     post:
       summary: Начать попытку опубликованного теста
+      x-roles: [student]
       requestBody:
         required: true
         content:
@@ -18,30 +19,37 @@ paths:
             schema:
               type: object
               required: [testId]
-              properties: { testId: { type: integer, format: int64 } }
+              properties:
+                testId: { type: string, pattern: '^[1-9][0-9]{0,19}$' }
       responses:
         '201': { description: Попытка создана, content: { application/json: { schema: { $ref: '#/components/schemas/AttemptDetails' } } } }
         '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/Conflict' }
+        '503': { $ref: '#/components/responses/Unavailable' }
   /attempts/{attemptId}:
     parameters:
-      - { in: path, name: attemptId, required: true, schema: { type: integer, format: int64 } }
+      - { in: path, name: attemptId, required: true, schema: { type: string, pattern: '^[1-9][0-9]{0,19}$' } }
     get:
-      summary: Получить собственную активную попытку без правильных ответов
+      summary: Получить собственную попытку без правильных ответов
+      x-roles: [student]
       responses:
         '200': { description: Состояние попытки, content: { application/json: { schema: { $ref: '#/components/schemas/AttemptDetails' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
-        '410': { description: Время истекло и попытка завершена, content: { application/json: { schema: { $ref: '#/components/schemas/ApiError' } } } }
+        '410': { description: Время истекло и попытка автоматически завершена, content: { application/json: { schema: { $ref: '#/components/schemas/ApiError' } } } }
+        '503': { $ref: '#/components/responses/Unavailable' }
   /attempts/{attemptId}/responses/{questionId}:
     put:
       summary: Сохранить или заменить ответ на вопрос
+      x-roles: [student]
       parameters:
-        - { in: path, name: attemptId, required: true, schema: { type: integer, format: int64 } }
-        - { in: path, name: questionId, required: true, schema: { type: integer, format: int64 } }
+        - { in: path, name: attemptId, required: true, schema: { type: string, pattern: '^[1-9][0-9]{0,19}$' } }
+        - { in: path, name: questionId, required: true, schema: { type: string, pattern: '^[1-9][0-9]{0,19}$' } }
       requestBody:
         required: true
         content:
@@ -54,17 +62,21 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/Conflict' }
+        '410': { description: Время попытки истекло, content: { application/json: { schema: { $ref: '#/components/schemas/ApiError' } } } }
+        '503': { $ref: '#/components/responses/Unavailable' }
   /attempts/{attemptId}/submit:
     post:
-      summary: Досрочно завершить активную попытку и зафиксировать результат проверки
+      summary: Завершить активную попытку; повторный вызов безопасен
+      x-roles: [student]
       parameters:
-        - { in: path, name: attemptId, required: true, schema: { type: integer, format: int64 } }
+        - { in: path, name: attemptId, required: true, schema: { type: string, pattern: '^[1-9][0-9]{0,19}$' } }
       responses:
-        '200': { description: Попытка завершена; событие результата поставлено в Outbox, content: { application/json: { schema: { $ref: '#/components/schemas/CompletionResponse' } } } }
+        '200': { description: Попытка завершена; результат ожидает обработки события, content: { application/json: { schema: { $ref: '#/components/schemas/CompletionResponse' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
-        '409': { $ref: '#/components/responses/Conflict' }
+        '503': { $ref: '#/components/responses/Unavailable' }
 components:
   securitySchemes:
     bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
@@ -74,8 +86,8 @@ components:
       type: object
       required: [id, testId, startedAt, deadlineAt, status, questions, responses]
       properties:
-        id: { type: integer, format: int64 }
-        testId: { type: integer, format: int64 }
+        id: { type: string, pattern: '^[1-9][0-9]{0,19}$' }
+        testId: { type: string, pattern: '^[1-9][0-9]{0,19}$' }
         startedAt: { type: string, format: date-time }
         deadlineAt: { type: string, format: date-time }
         status: { $ref: '#/components/schemas/AttemptStatus' }
@@ -85,37 +97,43 @@ components:
       type: object
       required: [id, text, type, answers]
       properties:
-        id: { type: integer, format: int64 }
+        id: { type: string, pattern: '^[1-9][0-9]{0,19}$' }
         text: { type: string }
         type: { type: string, enum: [single, multiple, text] }
+        orderIndex: { type: integer }
         answers:
           type: array
           items:
             type: object
             required: [id, text]
             properties:
-              id: { type: integer, format: int64 }
+              id: { type: string, pattern: '^[1-9][0-9]{0,19}$' }
               text: { type: string }
     SaveResponseRequest:
-      type: object
-      properties:
-        answerIds: { type: array, uniqueItems: true, items: { type: integer, format: int64 } }
-        textAnswer: { type: string, maxLength: 4000 }
-      description: Для закрытого вопроса передаются answerIds, для текстового — textAnswer; одновременно передавать оба вида нельзя.
+      oneOf:
+        - type: object
+          required: [answerIds]
+          properties:
+            answerIds: { type: array, uniqueItems: true, items: { type: string, pattern: '^[1-9][0-9]{0,19}$' } }
+        - type: object
+          required: [textAnswer]
+          properties:
+            textAnswer: { type: string, maxLength: 4000 }
+      description: Для закрытого вопроса передаётся answerIds, для текстового — textAnswer; одновременно передавать оба вида нельзя.
     UserResponse:
       type: object
-      required: [questionId]
+      required: [questionId, answerIds, textAnswer]
       properties:
-        questionId: { type: integer, format: int64 }
-        answerIds: { type: array, items: { type: integer, format: int64 } }
+        questionId: { type: string, pattern: '^[1-9][0-9]{0,19}$' }
+        answerIds: { type: array, items: { type: string, pattern: '^[1-9][0-9]{0,19}$' } }
         textAnswer: { type: [string, 'null'] }
     CompletionResponse:
       type: object
-      required: [attemptId, status, completedAt]
+      required: [attemptId, status, completedAt, resultStatus]
       properties:
-        attemptId: { type: integer, format: int64 }
+        attemptId: { type: string, pattern: '^[1-9][0-9]{0,19}$' }
         status: { $ref: '#/components/schemas/AttemptStatus' }
-        completedAt: { type: string, format: date-time }
+        completedAt: { type: [string, 'null'], format: date-time }
         resultStatus: { type: string, enum: [PENDING] }
     ApiError:
       type: object
@@ -127,6 +145,7 @@ components:
   responses:
     BadRequest: { description: Некорректный формат или тип ответа, content: { application/json: { schema: { $ref: '#/components/schemas/ApiError' } } } }
     Unauthorized: { description: Требуется действительный JWT, content: { application/json: { schema: { $ref: '#/components/schemas/ApiError' } } } }
-    Forbidden: { description: Попытка принадлежит другому пользователю, content: { application/json: { schema: { $ref: '#/components/schemas/ApiError' } } } }
+    Forbidden: { description: Попытка принадлежит другому пользователю или роль не подходит, content: { application/json: { schema: { $ref: '#/components/schemas/ApiError' } } } }
     NotFound: { description: Тест, вопрос или попытка не найдены, content: { application/json: { schema: { $ref: '#/components/schemas/ApiError' } } } }
-    Conflict: { description: Попытка уже есть, завершена или ответ не соответствует вопросу, content: { application/json: { schema: { $ref: '#/components/schemas/ApiError' } } } }
+    Conflict: { description: Лимит исчерпан, активная попытка уже существует или попытка завершена, content: { application/json: { schema: { $ref: '#/components/schemas/ApiError' } } } }
+    Unavailable: { description: Каталог временно недоступен; сохранённое состояние можно безопасно запросить повторно, content: { application/json: { schema: { $ref: '#/components/schemas/ApiError' } } } }

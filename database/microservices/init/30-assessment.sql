@@ -11,6 +11,12 @@ CREATE TABLE IF NOT EXISTS attempts (
   UNIQUE KEY uq_attempt_sequence (user_id, test_id, attempt_number),
   INDEX idx_attempt_user (user_id, status)
 );
+CREATE TABLE IF NOT EXISTS attempt_counters (
+  user_id BIGINT UNSIGNED NOT NULL,
+  test_id BIGINT UNSIGNED NOT NULL,
+  attempts_used INT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (user_id, test_id)
+);
 CREATE TABLE IF NOT EXISTS responses (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   attempt_id BIGINT UNSIGNED NOT NULL,

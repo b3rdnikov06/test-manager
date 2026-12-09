@@ -1,8 +1,8 @@
 openapi: 3.1.0
 info:
   title: Results & Analytics Service API
-  version: 1.0.0-draft
-  description: Проектный REST-контракт чтения результатов. Итог создаётся асинхронно из события Kafka attempt.completed.
+  version: 1.0.0
+  description: Реализованный REST-контракт чтения результатов. Итог создаётся асинхронно из события Kafka attempt.completed; обработка дедуплицируется по eventId и attemptId.
 servers:
   - url: http://localhost:3004/api/v1
 security:
@@ -18,13 +18,16 @@ paths:
       responses:
         '200': { description: Страница кратких результатов, content: { application/json: { schema: { $ref: '#/components/schemas/PageResultSummary' } } } }
         '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '400': { $ref: '#/components/responses/BadRequest' }
   /results/attempts/{attemptId}:
     get:
-      summary: Получить подробный результат попытки
+      summary: Получить подробный результат собственной попытки или своего теста
       parameters:
-        - { in: path, name: attemptId, required: true, schema: { type: integer, format: int64 } }
+        - { in: path, name: attemptId, required: true, schema: { type: string, pattern: '^[1-9][0-9]{0,19}$' } }
       responses:
         '200': { description: Подробный результат, content: { application/json: { schema: { $ref: '#/components/schemas/ResultDetails' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
@@ -33,14 +36,14 @@ paths:
       summary: Сводка результатов теста для его преподавателя
       x-roles: [teacher]
       parameters:
-        - { in: path, name: testId, required: true, schema: { type: integer, format: int64 } }
+        - { in: path, name: testId, required: true, schema: { type: string, pattern: '^[1-9][0-9]{0,19}$' } }
         - { in: query, name: page, schema: { type: integer, minimum: 0, default: 0 } }
         - { in: query, name: size, schema: { type: integer, minimum: 1, maximum: 100, default: 20 } }
       responses:
-        '200': { description: Страница результатов, content: { application/json: { schema: { $ref: '#/components/schemas/PageResultSummary' } } } }
+        '200': { description: Страница кратких результатов, content: { application/json: { schema: { $ref: '#/components/schemas/PageResultSummary' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
-        '404': { $ref: '#/components/responses/NotFound' }
 components:
   securitySchemes:
     bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
@@ -49,9 +52,9 @@ components:
       type: object
       required: [attemptId, userId, testId, score, maxScore, percentage, completedAt]
       properties:
-        attemptId: { type: integer, format: int64 }
-        userId: { type: integer, format: int64 }
-        testId: { type: integer, format: int64 }
+        attemptId: { type: string, pattern: '^[1-9][0-9]{0,19}$' }
+        userId: { type: string, pattern: '^[1-9][0-9]{0,19}$' }
+        testId: { type: string, pattern: '^[1-9][0-9]{0,19}$' }
         score: { type: number, format: decimal }
         maxScore: { type: number, format: decimal }
         percentage: { type: number, format: decimal, minimum: 0, maximum: 100 }
@@ -68,7 +71,7 @@ components:
                 type: object
                 required: [questionId, awardedScore, isCorrect]
                 properties:
-                  questionId: { type: integer, format: int64 }
+                  questionId: { type: string, pattern: '^[1-9][0-9]{0,19}$' }
                   awardedScore: { type: number, format: decimal }
                   isCorrect: { type: boolean }
     PageResultSummary:
@@ -88,6 +91,7 @@ components:
         message: { type: string }
         details: { type: array, items: { type: object } }
   responses:
+    BadRequest: { description: Некорректный запрос или параметры страницы, content: { application/json: { schema: { $ref: '#/components/schemas/ApiError' } } } }
     Unauthorized: { description: Требуется действительный JWT, content: { application/json: { schema: { $ref: '#/components/schemas/ApiError' } } } }
-    Forbidden: { description: Пользователь не имеет права читать этот результат или тест, content: { application/json: { schema: { $ref: '#/components/schemas/ApiError' } } } }
-    NotFound: { description: Результат или тест не найден, content: { application/json: { schema: { $ref: '#/components/schemas/ApiError' } } } }
+    Forbidden: { description: Пользователь не имеет права читать этот результат или роль не подходит, content: { application/json: { schema: { $ref: '#/components/schemas/ApiError' } } } }
+    NotFound: { description: Результат ещё не готов или не найден, content: { application/json: { schema: { $ref: '#/components/schemas/ApiError' } } } }

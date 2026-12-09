@@ -38,6 +38,7 @@ function startCatalogGrpc(repository, config) {
           testId: test.id,
           title: test.title,
           timeLimitMinutes: test.timeLimitMinutes,
+          attemptsLimit: test.attemptsLimit,
           questions: test.questions.map((question) => ({
             questionId: question.id,
             text: question.text,

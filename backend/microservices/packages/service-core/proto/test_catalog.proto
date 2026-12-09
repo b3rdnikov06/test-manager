@@ -16,6 +16,7 @@ message PublishedTestSnapshot {
   string title = 2;
   int32 time_limit_minutes = 3;
   repeated PublishedQuestion questions = 4;
+  int32 attempts_limit = 5;
 }
 
 message PublishedQuestion {
